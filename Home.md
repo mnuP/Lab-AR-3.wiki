@@ -1,0 +1,552 @@
+# Laboratorio de Redes y Comunicación de Datos #2
+
+***
+
+## 1. Introducción
+
+En el segundo laboratorio del curso de Administración de Redes, se le asignó al grupo de trabajo trabajar en una topología de red donde se quería repasar los conocimientos de redes LAN-WAN y routing IPv4-IPv6 vistos en el curso "Redes y Comunicación de Datos". Además, se esperaba la implementación de los conocimientos vistos a lo largo de las clases e investigados con el fin de desarrollar y cumplir con todos los requisitos propuestos en el laboratorio. Cabe recalcar que uno de los principales objetivos de este laboratorio es lograr implementar redes IPv6 y que coexistan con redes IPv4, a partir de su debido enrutamiento, protocolo y configuración. La topología debía ser desarrollada en la herramienta Cisco Packet Tracer, donde se debían crear 3 redes LAN: "Intranet BOG", "Intranet MAD" y "LAN Servidores", las cuales se encontraban conectadas entre sí por medio de una red WAN llamada "Internet". Es pertinente mencionar, que se realizo una revision general y expecifica del las istrucciones, recomendacion, fuentes y pasos mencionados en la documentacion dada para el desarrollo del la topologia, para cumplir con todos los requsitos y poder cumplir de manera sactifactoria con todos los items requeridos o mencionados en la rubrica de evaluacion.
+
+
+***
+## 2. Montaje
+
+### 2.1 Dispositivos Utilizados 
+
+Acabada la revision anterior mente mencionada y aclarado los objetivos el grupo de trabajo decidio trabajar a partir de ciertos roles asignados a cada uno de los intregrantes. Una vez hecha esta asignacion, se decidio hacer un desglosamiento de la topologia, con el objetivo de identificar todos los elementos de red a utilizar, su organizacion y proposito en la topologia. Logrando asi organizar dichos elementos en la herramienta cisco packet tracer, lo cual nos ayudo a identificar y calsificar los elemetos identificados en dos grandes categorias
+
+Siendo la primera los dispositivos intermedios o terminales, aquellos dispositivos que se ecnuentran en la capa 2 y 3 mayormente conocido como HOSTs. Los dispositivos que se identificaron y pertenecen a esta categoría son los siguientes: Cuatro PC's en la red "Intranet BOG" y otros cuatro en la red "Intranet MAD", lo que hace un total de 8 PC's. Además, hay cuatro impresoras, dos en cada una de las redes previamente mencionadas. También se encuentran cuatro IP Phones, dos de cada una de las redes. Los servidores son parte de los dispositivos terminales, por lo que en la topología se encuentran 3 servidores: 2 en la "LAN Servidores" y uno en la LAN "Intranet BOG".
+
+Dejando aquellos dispositivos que pertencen a la segunda categoria, los dispositivos intermedios. Conformados  por tres switches en la red "Intranet BOG", dos en la red "Intranet MAD" y uno en la red "LAN Servidores", lo que suma un total de 6 switches(2960). Además, hay un multilayer switch(3650) en la red "Intranet MAD". Un router pertenece a la red "Intranet MAD", pero también a la red WAN, ya que está conectado, por un lado, mediante un cable FastEthernet y por el otro mediante un enlace serial a la WAN. Algo similar ocurre con un segundo switch que pertenece a dos redes LAN: la de los servidores y la de BOG, además de la red WAN. Por último, se cuentan con 4 routers(2811) que actúan como el enlace a Internet, es decir, forman parte de la red WAN que permite la conexión entre las diferentes redes LAN.
+
+
+En la siguiente imagen (Imagen 1) los dispositivos terminales (u hosts) se identifican con un círculo de color rojo y los intermedios con un círculo de color azul.
+
+![Imagen 1](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/147c5503eb6571a0a8b1f798df3c679cfea479ec/Elementos%20de%20RED.png)
+> Imagen 1 - Elementos de Red.
+
+
+
+### 2.2 Topología
+
+Para configurar la topología necesaria en el laboratorio, empleamos el material proporcionado por el profesor y aplicamos nuestros conocimientos previos de laboratorios anteriores. Esto simplificó la creación de la topología y aceleró nuestro progreso. Mientras construíamos la topología, identificamos elementos que incluían las redes mencionadas previamente y notamos similitudes con otro laboratorio.
+
+
+#### 2.2.1 Subneteo
+
+Como se mencionó anteriormente la topología de red que se debía construir contaba con 4 redes. Cada una de estas contaba con su propio espacio de red y/o IP’s, al igual que una serie de dispositivos. Teniendo esto en cuenta la información de direccionamiento jugaría un papel crucial para el correcto funcionamiento de la topología y el cumplimiento con los objetivos del laboratorio. Esta Información podía ser manejada o administrada de dos maneras, manual o automatica. La forma de decidir cuál utilizar depende exclusivamente de las funcionalidades o necesidades que tuviera el dispositivo configurado. En este caso, cuando se configuraron las interfaces de red de los nodos terminales se utilizó el protocolo DHCP; es decir de manera automática. Por el contrario de aquellos dispositivos no pertenecientes a estos grupo, los cuales fueron configurados de manera manual, con el objetivo de que cumpliran la funcion requerida en la topología. Estos fueron todos los routers y switches, como también los servidores.
+
+Aclarado esto, se debe de recordar que uno de los objetivos del laboratorio es lograr implementar redes IPv6 y que coexistan con redes IPv4. Si se observa la topología y los espacios de direccionamiento brindados por el docente, se puede observar que la WAN o “Internet” tiene un espacio de direccionamiento IPv4, al contrario de todas las demás la cual cuentan con un espacio de direccionamiento IPV6. Por lo cual se tuvo que realizar un esquema de direccionamiento a partir de IPv4 e IPv6. Los espacios de direccionamiento IPv6 dados fueron: para la red “Intranet BOG” se nos brindó el espacio 2001:1200:A1::/48, para la red “Intranet MAD” se nos brindó el espacio “2001:1200:B1::/48 y para la red “Lan Servidores” de dio: 2001:1200:C1::/48. Ahora el espacio IPv4 brindado para la WAN “Internet” fue: 190.90.1.0/24. En esta ocasión la única red con un requisito dado de host que debía tener fue la red “Lan Servidores” con un requisito de 10 host. Además de esta, se le dio la libertad al grupo de trabajo de analizar la funcionalidad de cada una de las redes y determinar a partir de este análisis realizar el subneteo con el espacio pertinente para cada una de ellas. Ademas, analizado cada una de las redes, la red intranet BOG y Intranet MAD contaban con 5 vlans, siendo estas VoIP, Guest, Internal, Server y ServerPool las cuales se les debía de tomar en cuenta para realizar el subneteo.
+
+Para realizar el subneteo de IPv6, a comparación de el subneteo de IPv4, es más sencillo de lograr. Para realizar el subneteo se debe de tener claro que una IPv6 cuenta con un apartado de Global Routing Prefix o mayor mente conocido como el prefix Id que es el identificador de la red. En este caso dado que todas nuestras IPv6 son /48 esos primeros 48 bits son el global routing prefix de cada uno de ellos. Ahora bien, dado que tenemos una prefijo de /48 eso significa que contamos con un espacio de /16 o 2^16 para crear y hacer nuestras subredes. Para hacer el subneteo se debe dejar el prefijo dado quieto y comenzar a jugar con esos 16 bits anteriormente mencionados. Por lo cual si tomamos en cuenta el espacio de direccionamiento dado para la intranet BOG 2001:1200:AX::/48 para realizar de subneteo se debia de dejar el prefijo quieto es decir 2001:1200:AX y comenzar a crear subredes, por ejemplo 2001:1200:AX:0001::/64, 2001:1200:AX:0002::/64, 2001:1200:AX:0003::/64, 2001:1200:AX:0004::/64, 2001:1200:AX:0005::/64, 2001:1200:AX:0006::/64, 2001:1200:AX:0007::/64, 2001:1200:AX:0008::/64, 2001:1200:AX:0009::/64, 2001:1200:AX:000A::/64 y así sucesivamente. Ahora bien, dado que solo necesitamos 5 vlans para cada Intranet el grupo realizó el siguiente subneteo:Guest con el espacio 2001:1200:AX:0001::/64, Internal con el espacio 2001:1200:AX:0002::/64, Server con el espacio: 2001:1200:AX:0003::/64, Voip con el espacio 2001:1200:AX:0004::/64 y Native con el espacio, 2001:1200:AX:0005::/64. Terminado asi el subneteo de La red Intranet BOG; este mismo proceso se realizó de la misma manera para la "Intranet MAD" y para la red de Lan servidores se crearon dos espacio de direccionamiento uno para el servidor web y el  servidor DNS(revisar tabla de Subneteo).
+
+Terminado el Subneteo de las redes IPv6, se realizó el proceso para el direccionamiento destinado a la red WAN es decir para la parte de IPv4. Este proceso se debía de subdividir en 5 subredes el espacio de direccionamiento dado: NET-ISP, ISP_NET, ESP-ISP e ISP-BOG. En este caso, para realizar el subneteo se reservaron ceros para el número de clientes, se reservaron algunos para el número de redes. Esto quiere decir que en lugar de ver cuántos dígitos binarios eran necesarios para escribir X número de clientes, se verificó con cuántos dígitos se podía escribir el número de redes necesarias, obteniendo así los intervalos y la máscara de subred (/30) para estas subredes (revisar tabla de Subneteo).
+
+
+Toda esta información, de los cuatro procesos realizados, se encuentra organizada e ilustrada en la Tabla de Subneteo (Imagen 3), construida a partir de los procesos mencionados anteriormente.
+
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/TABLA%20SUBNETEO.png?raw=true)
+> Imagen - Tabla de subneteo.
+
+
+#### 2.2.2 Direccionamiento
+
+Se decidió como grupo de trabajo crear una tabla de direccionamiento debido al subneteo realizado. El objetivo era tener toda la información sobre VLANs, redes y direccionamiento de dispositivos a mano. De esta manera, se tendría un lugar fácil y simple para consultar toda esta información en caso de problemas durante la configuración y revisión del proyecto.
+
+Los espacios de red estáticos y otras variables se utilizaron en nuestra topología. Mientras que los estáticos se configuraron manualmente, las variables se configuraron a través del protocolo DHCPv6. La tabla de direccionamiento muestra los dispositivos configurados a través de DHCPv6, permitiendo distinguir los que fueron configurados manualmente de los que fueron configurados "automáticamente".
+
+Es crucial mencionar las razones por las cuales algunos dispositivos se configuraron manualmente mientras que otros se configuraron de manera variable. Al considerar los dispositivos terminales o hosts de esta red, es razonable configurar algunos dispositivos de manera dinámica o variable. Es poco probable que haya tan pocos hosts como los que tenemos en nuestra topología en una red como la que se está implementando. Una red intranet puede tener miles o incluso más hosts, lo que hace imposible configurar manualmente. Además, con el tiempo, estos dispositivos tienden a cambiar, aumentar y desaparecer. Configurar manualmente cada nuevo host en la red sería inconveniente e ineficaz.
+Los protocolos como DHCPv6 son cruciales y efectivos porque asignan automáticamente los datos del direccionamiento a los nuevos hosts que se conectan a la red, permitiéndoles utilizarlos casi de inmediato.
+
+Por el contrario, la configuración estática se aplica a dispositivos intermedios como enrutadores, interruptores e incluso servidores. Como su información suele ser constante y estática, estos dispositivos suelen configurarse manualmente. Con frecuencia, cambiar esta información sería innecesario y poco práctico. Tomemos el gateway predeterminado como ejemplo: muchos hosts comparten esta información, y si fuera variable, tendría que actualizarse constantemente.
+
+Imaginemos un servidor configurado por usuario. Su dirección IP nos permite acceder a él. Sin embargo, perderíamos acceso al servidor si esta dirección cambiará. Por ejemplo, si la dirección del servidor web cambiara constantemente, tendríamos que actualizar el servidor DNS constantemente, lo cual sería ineficiente y inconveniente.
+
+Dicha configuracion del DHCPv6 se mencionara mas adelante en su propio sector.
+
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/DIRECCIONAMIENTO.png?raw=true)
+> Imagen - Direccionamiento Intranet
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/DIRECCIONAMIENTO%202.png?raw=true)
+> Imagen - Direccionamiento
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Direccionamiento%20Internet.png?raw=true)
+> Imagen- Direccionamiento Internet
+
+ 
+***
+
+## 3. Configuración y Verificación.
+
+### 3.1 Configuración Básica
+
+Para comenzar con la configuración básica de los dispositivos de la topología, el primer paso es configurar la información de direccionamiento de los switches, routers, servidores, multilayer switch y hosts a partir de la tabla de direccionamiento obtenida al realizar el subneteo. Esta Configuración básica involucró asignar direcciones IP, máscaras de subred y puertos de enlace a los dispositivos. Como se indicó previamente, algunos dispositivos reciben esta información automáticamente a través del protocolo DHCP, mientras que otros requieren una configuración manual.
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/CONFIGURACION%20BASICA.png?raw=true)
+> Imagen - Configuracion Basica.
+
+#### 3.1.1 Configuración básica switches y routers
+
+Para llevar a cabo la configuración inicial de los switches, se accedió al apartado de "Command Line" y se introdujeron las instrucciones correspondientes para asignar un nombre, establecer la contraseña de modo privilegiado, configurar los accesos a la consola y vty, así como definir el mensaje del día. Las instrucciones específicas se encuentran detalladas en el material de estudio proporcionado por el profesor [2]. El procedimiento para los routers es idéntico al de los switches.
+
+
+#### 3.1.2 Configuración Hosts
+
+Se implementó el protocolo DHCPv6 en los servidores de ambas intranets (BOG Y MAD), lo que facilita la configuración de hosts de manera casi instantánea. Por un lado, la configuración de los PC es sencilla, ya que solo se debe seleccionar la opción DHCP en "Config", lo que permite al servidor realizar su trabajo y asignarle la información de direccionamiento de manera automática e instantánea. En las impresoras, el procedimiento es muy similar al de los PC, pero en este caso se debe acceder al menú "Interface" y seleccionar la opción DHCPv6. para teléfonos...
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Configuracion%20Basica%20Hosts.png?raw=true)
+> Imagen - Confirguracion Basica hosts.
+
+
+#### 3.1.3 Configuración Servidores
+
+La tabla de subneteo se utilizó para asignar la información de direccionamiento a los dispositivos que se asignaron manualmente. Esto se logra ingresando al apartado "Config" y agregando manualmente la información teniendo en cuenta la tabla de subneteo.
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Configuracion%20Basica%20DNS.png?raw=true)
+> Imagen - Confirguracion Basica servidores
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Configuracion%20Basica%20Server%20DHCP.png?raw=true)
+> Imagen - Confirguracion Basica servidores
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Configuracion%20Basica%20DHCP.png?raw=true)
+> Imagen -  Asignacion IP mascara de subred y puerta de enlace.
+
+#### 3.1.4 Configuración básica multilayer Switch
+
+Para la configuración de este dispositivo, al ser uno nunca antes utilizado, se investigó la forma de utilizarlo y configurarlo. Este Switch es especial, ya que permite, o mejor dicho, se puede comportar como un router y un switch a la vez. Su configuración básica consiste en configurarlo igual que un switch normal. Es decir, configurando su información de direccionamiento, al igual, que en el command line agregar su nombre, contraseña, vty, entre otra información.
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Conf%20MLS.png?raw=true)
+> Imagen - Configuracion Basica MultilayerSwitch
+
+
+
+### 3.2 Configuración Avanzada y creación de Vlans
+
+#### 3.2.1 Configuración Avanzada Servidores DHCP
+
+Después de completar las configuraciones básicas de los servidores DHCPv6, se debe activar los servicios DHCPv6 en la puerta de enlace correspondiente de cada Intranet. El proceso se lleva a cabo en la sección de servicios, donde se deben agregar los Vlans correspondientes de cada una de las redes. En "Intranet BOG" existen 5 Vlans (VLAN: Voip, Guest, internal, server y native) mientras que en "Intranet MAD" existen otras 5 Vlans (VLAN: Voip, Guest, internal, server y serverpool). Las VLANS Voip, Guest, internal y server utlizaran asignacion de direcciones, especificamente guest e internal utilizara asignacion de DNS server, esto se consigue activando la bandera "Other \config\flag". La razon de la configuracion previamente mencionada es que se decicio utilizar SLACC con DHCP, el fundamento utilizado para esta desicion radica en que los host (PCs) debian tener informacion DNS para poder acceder al servidor web, ademas de esto, para el desarrollo del laboratorio no se requeria llevar una trazabilidad del direccionamiento dinamico realizado por lo tanto no era necesaria una configuracion stateful. Por esas dos razones la configuracion utilizadad fue Stateless Slaac con DHCP para Guest e Internal y Stateless Slacc para las demas VLANS ya que no requerian del servicio DNS, todos los dispositivos con SLACC utilizaron EUI64 para autoconfigurar el ID utilizando la direcion MAC. La unica que no usa direccionamiento dinamico es native.
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/DHCP%20POOL.png?raw=true)
+> Imagen - Creacion y asignacion de Vlans Servidores
+
+#### 3.2.2 Configuración Avanzada Lan servidores
+
+Después de completar las configuraciones básicas de los dos servidores, es necesario habilitar los servicios HTTP en el servidor web. accediendo a su sección de servicios y activando y desactivando los servicios de HTTPS. Después de activar esta función, se pueden agregar los archivos necesarios para ver y usar la página web que se ha creado (HTML, CSS e imágenes utilizadas).
+
+![Imagen ](https://github.com/Sloac21/WikiLab1/blob/7bca25c60ef9ca1841d28a515c8e6c32ededff6d/Config%20Avanzada%20Servidor%20WEB.png)
+> Imagen - Configuracion Avanzada servidor WEB
+
+Después de completar esta configuración, se puede proceder a configurar el servidor de DNS. Ingresar a servicios y seleccionar la opción DNS. El nombre del dominio, en este caso msj.net, que son las iniciales del grupo de trabajo, y la IP del servidor web.
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Configuracion%20Avanzada%20DNS.png?raw=true)
+> Imagen - Configuracion Avanzada servidor DNS
+
+
+#### 3.2.4 Configuración Avanzada IP Phones
+
+Los teléfonos-IP son una herramienta muy útil en una red empresarial porque permiten las llamadas de voz entre usuarios de la red y reducen los costos. Para lograr esto, se llevó a cabo una configuración compleja que incluyó no solo la conexión IP-Phone, sino también la preparación de todo el entorno, incluidos interruptores, routers y servicios DHCPv6, para permitir el uso de esta herramienta. El primer paso es ajustar las interfaces de los interruptores a los teléfonos, en particular ejecutando el comando "switchport voice vlan40" en las interfaces fa0/21-24. La configuración de los routers es un proceso mucho más complicado. Comienza configurando el servicio de telefonía utilizando "#Telephony-service", luego asignar el número máximo de directorios y de telefonos que se van a soportar. Finalmente, se asigna alguna informacion basica de direccionamiento ademas del numero de linea que utilizara cada uno de los dispositivos.
+
+Es importante recalcar que se debio configurar el servicio DHCP para asignar rutas variables a los dispotivos de la VLAN 40 (VOIP) dentro de los routers donde se realizo la configuracion explicada en el parrafo inmediatamente anterior, esto debido a distintos problemas en la asignacion del numero de linea. Esta dificultad se ve expresa en el numeral 4.
+
+
+
+#### 3.2.5 Configuración protocolos
+
+
+##### 3.2.5.1 Configuración Protocolo OSPF
+
+Configurar un protocolo que pudiera calcular la ruta más corta y eficiente fue importante para este laboratorio. Esto se debe a que existen varias formas de llegar al destino o dispositivo deseado en la topología dada. Por lo tanto, el grupo de trabajo utilizó el protocolo OSPF, que es "Open shortest path first", para optimizar y mejorar la eficiencia del laboratorio. Este protocolo fue elegido por su eficiencia, estabilidad (ya que se utiliza en redes de gran escala), rápido funcionamiento y/o convergencia y, lo que es más importante, su capacidad para adaptarse a cambios de topología. Ahora bien, cabe mencionar que en la topología dada, en la WAN(internet) se encontraba configurada, por un lado, OSPF y por otro EIGRP IPv4, mientras que fuera de esta Wan se debía configurar OSPF en IPv6.
+
+Este protocolo se configuró en los routers. Su configuración consiste en entrar al command line de cada uno de ellos e ingresar al nivel (config#) y utilizar los siguientes comandos: router OSPF #(número que identificara al protocolo), donde debe de ingresar al siguiente apartado (config-router) si se estuviera configurando en el router. En este caso para la configuración para el OSPF que se configuro en IPv6 se utilizo el identificador OSPF 10 mientras que el OSPF utilizado en IPv4 se utilizo el identificador OSPF 1. Una vez ingresado se deben de agregar los direcciones de los dispositivos conectados directamente al dispositivo que se está configurando. Por ejemplo, si se tuviera una topología con 3 routers conectados entre sí, se deberá de agregar la dirección de los dos que se encuentran conectados. Utilizando el comando "network" seguido por la dirección IP de uno de los dispositivos(imaginemos que se está configurando el router 1, se debe de agregar la dirección del R2 y R3), a su vez se debe de poner la máscara de subred de la red agregada, sin embargo, esta se deberá de escribir de forma volteada. Esto es mayormente conocido como WILD CARD donde si la máscara de subred es 255.255.255.0 se deberá de escribir de la siguiente manera 0.0.0.255 (básicamente la negación de la máscara) y para acabar el comando se debe de agregar "área 0". Se deberá ver de la siguiente manera: "network 191.90.1.18 0.0.0.255 area 0" este proceso se deberá de realizar para todas las redes y en los dispositivos seleccionados. Todo esto se uso en 3 Routers, los cuales fueron: isp_fl, isp_bog, ips_esp.
+
+Ejemplo configuracion
+
+Router ospf 1
+
+Network 191.90.1.16 0.0.0.3 area 0
+
+**Configuracion OSPF para IPV&**
+
+Ahora bien, el OSPF que se configuró en los dispositivos que manejaban un direccionamiento IPv6 a la hora de configurar OSPF 10. Para configurar estas rutas se deve de utilizar el comando router-id “El id del router” y luego fue nesario indicar en las interfaces que utilizarian este protocolo lo siguiente: ospf 10 en area 0.
+
+Ejemplo configuración
+
+Ipv6 router ospf 10
+
+Router-id 1.1.1.1
+
+
+##### 3.2.5.2 Configuración Protocolo EIGRP
+
+Para este laboratorio, en el cual se buscaba conseguir la coexistencia entre direcciones IPv4 y IPv6, se debia de configurar diferentes protocolos. En la red Wan(internet) la única que manejaba direccionamiento Ipv4 en la topología se podía observar que una parte de esta red era manejada por el protocolo OSPF mientras que la otra era manejada por el protocolo EIGRP.
+
+El protocolo EIGRP o Enhanced Interior Gateway Ruting Protocol es un protocolo de enrutamiento el cual permite que los routers tengan la capacidad de compartir información sobre las rutas disponibles y tomen decisiones de enrutamiento a partir de estas. Logrando asi que exista un intercambio de información de enrutamiento. Este protocolo Facilita la comunicación y el intercambio de información de enrutamiento entre routers, permitiendo que la red se adapte de manera eficiente a cambios en la topología y ofrezca rutas óptimas hacia destinos específicos.
+
+Como se configura este protocolo. La configuración es supersencilla, se debe sé ingresar al router y habilitar el protocolo EIGRP por medio del comando router eigrp y el número que identificara este proceso localmente. Seguidamente, se debe de definir las redes o rutas que se desean anunciar por medio del protocolo por medio del comando network seguido por la dirección de red que se quiere distribuir, seguida por la negación de se mascara. 
+
+
+Ejemplo configuracion
+
+Router eigrp 1
+
+network 192.168.1.0 0.0.0.255
+
+
+##### 3.2.5.3 Configuración Protocolo Tunneling
+
+En el contexto de este laboratorio, donde se buscaba la coexistencia entre direcciones Ipv4 y Ipv6, se hizo nesesario configura Tunneling. El cual permite la ecapsulacion de paquetes ipv6 en paquetes ipv4 para su traporte a traves d euna red ipv4 y luego descapsuarlos nuevamente a paquetes Ipv6. En la topologia trabajada las redes Intranet BOG y MAD al igual que la red lan se servidores trabajan con direcciones Ipv6, no obstante la red Wan(Internet) tiene direcciones Ipv4 por lo cual si se desea tener una conexión entre la Intranet Mad con las otras redes es necesario configurar este protocolo.
+
+Para configurar Tunneling es nesesario identificar dos routers los cuales llamaremos fronterisos estos routers deven de sportar Dual Stack ya que seran nuestro puntos de entrada y salida del tunnel y donde ocurrira el ecampsulamiento. En la topologia, los routes que mejor cumplen esta funcion son ISP_BOG y ISP_ESP dado que se ecuentran coenctados por un lado a las redes IPV6 y a su vez a la red Ipv4. Una vez identificado estos routers se debe de configurar el router de entrada en el cual se realizara la ecapsulacion de la red Ipv6 en Ipv4. Dicha configuracion deve de realizarce en el comand line y utilizar los siguientes comandos: interface tunnel 10, ipv6 address (dirección IPv6), tunnel source (puerto de entrada de la informacion IPv6) y tunnel destination (dirección IPv4 del punto de salida). Ahora bien, dado que se esta trabando meidante el Protocolo OSPF se debe de agregar un comando mas para que el rpotocolo utilice la nueva interfaz de tunel creada por medio del comando: Ipv6 ospf 10 area 0. Una vez acabada esta configuracion se deve de replicar la misma configuracion en el router de salida. El espacio de direccionamiento ipv6 utilizado en el router ISP_BOG es 2001:1200:C1:3::1/64 mientras que el de el router ISP_EPS es 2001:1200:D1:3::1/64. EL tunnel que se configuro fue una manual dado que al analizar la topologia se identifico que no era indispensable point to multiple, si no, que con un point to point se lograba hacer el enrutamiento desde la red BOG hasta la red de MAD.
+
+Ejemplo configuracion
+
+Interface Tunnel 0
+
+Mtu 1416
+
+Ipv6 address 2001:1200:C1:3::1/64
+
+Ipv6 osfp 10 area 0
+
+Tunnel source Serial 10/0/0
+
+Tunnel destination 191.90.1.13
+
+tunnel mode Ipv6ip
+
+Se configuro una ruta estática en el túnel para garantizar la distribución eficiente de todo el tráfico que ingrese por dicho túnel. Esta configuración asegura que todos los datos enviados a través del túnel sean enrutados de manera adecuada hacia sus destinos correspondientes, lo que mejora la eficacia y confiabilidad de la comunicación en la red
+
+Ipv6 route 2001:1200:D1:1::/64 2001:1200:D1:3::1
+
+##### 3.2.5.4 Redistribute 
+
+Teniendo en cuenta que se trabajo con diferentes protocolos fue nesesario que esta informacion configurada en cada uno de ellos fuera distribuida entre todos los elementos de red. Con el fin, de permitir que todos los protocolos de erutamiento configurados trabajen de manera correcta y puedan coexistir al mismo tiempo, por medio del intercambio de informacion del enrutamiento. Es nesesario utilizarlo cuando se trabaja en coexistencia o en un entorno donde se trabajen con protocolos distintos como en este caso OSPF y EIGRP(IPv4).
+
+En el caso de nuestra topologia, cuando se configuran OSPF y EIGRP para IPv4 y OSPF y estaticas para IPv6 en la misma red, es posible que los protocolos no compartan automáticamente información de enrutamiento entre sí debido a sus diferencias de protocolo. Para resolver esto, se emplea la redistribución. La forma de configurarlo es utilizando el comando redistribute y el protocolo al cual se desea desistribuir. En este caso en EIGRP IPv4 se deveria de configurar de la siguiente manera:
+
+redistribute ospf 1 metric 10000 100 255 1 1500
+
+Otros ejemplos:
+
+redistribute eigrp 2 metric 100 subnets
+
+redistribute static.
+
+
+##### 3.2.5.4 Access List
+
+Teniendo en cuenta que nos solicitan filtrado de paquetes, se debera usar y configurar el Access List (ACL), de esta forma se podra dar acceso y denegacion a los servicios propuestos en el problema del laboratorio, para esto mismo se debera configurar el mismo en el router con las reglas estipuladas para darle su comportamiento deseado. Para esto mismo primeros crearemos el ACL para IPv6 dandole un nombre (ipv6-acl) para despues poder asignarlo a cada una de las interfaces requeridas, en este caso Fa0/0.10 y Fa0/0.20, para seguidamente aclarar si se aplicaria a la entrada de paquetes o a la salida de paquetes.
+
+Para esto mismo deberemos darle las direcciones IPv6 de origen y destino, donde ademas se podra agregarle los puertos que seran usados por ACL para mayor versatilidad en su funcionamiento y ser mas preciso en sus reglas de acceso o salida. Una ves creado el ACL con sus respectivas reglas, se debera asignar dicho ACL al dispositivo, e interfaces mencionadas anteriormente, que va a monitoriear y filtrar el trafico. Se configuro de la siguiente manera: 
+
+ipv6 access-list ipv6-acl
+
+deny tcp 2001:1200:A1:2::/64 host 2001:1200:C1:1::2 eq 443
+
+deny tcp 2001:1200:A1:1::/64 host 2001:1200:C1:1::2 eq www
+
+permit tcp any any
+
+permit ipv6 any any
+
+
+### 3.3 Verificación General
+
+#### 3.3.1 Verificación routers y Switches
+
+Para poder comprobar la correcta configuración de los routers y switches se utilizó la funcionalidad de Command line Interface. Donde utilizando el comando "show running-config" se puede observar la configuración del mismo y comparar con la tabla de subneteo su correcto funcionamiento.
+
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Verificacion%20Switch.png?raw=true)
+> Imagen - Verificación SW
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Verificacion%20Router.png?raw=true)
+> Imagen - Verificacion Router
+
+
+#### 3.3.2 Verificación DHCP
+
+Para comprobar el protocolo DHCPv6, se tuvo que revisar de manera detallada todos los dispositivos, los cuales obtuvieron su información de red por medio del mismo. Buscando que la información proporcionada por el mismo fuera correcta y coherente con lo que se buscaba en la topología de red. Buscando y comprobando sus IP's, que pertenecieran a las vlans correspondientes, la puerta de enlace fuera la indicada, al igual, que información crucial como la máscara de red y más información.
+
+Como se puede ver en la segunda imagen, se pueden ver las configuraciones en los vlans con el DCHPv6, se ve como "ipv6 dhcp server guest" en la vlan .10 y asi sucesivamente en las demas vlans que tiene su respectivo pool de dhcp.
+
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Verificacion%20DHCP.png?raw=true)
+> Imagen - Verificación DHCP
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Verificacion%20Router.png?raw=true)
+> Imagen - Verificacion DHCP CLI
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/DHCP%20POOL.png?raw=true)
+> Imagen - Verificación Vlans Servidor DHCP
+
+#### 3.3.3 Verificación asignación Vlans
+
+Al buscar comprobar la correcta asignación de las vlans es totalmente necesario utilizar el comando "show vlans brief" en los switches dado que al utilizarlo podemos ver todas las vlans utilizadas/ asignadas a cada uno de ellos y como fueron aprendidas. A su vez, se debe de comprobar con la tabla de direccionamiento los puertos que debía de ser utilizados por cada una de ellas. También, es prudente comprobar la información de direccionamiento ubicada en el servidor DHCPv6, dado que, es este el que brinda la información al resto de dispositivos. Por lo que si esta información está mal desde este instante, el resto de dispositivos tendrá información errónea.
+
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Verificacion%20Vlans%20SW.png?raw=true)
+> Imagen - Verificación Vlans SW
+
+
+
+
+#### 3.3.4 Verificación Conectividad Vlans
+
+Si se quiere verificar la conectividad de las Vlans es necesario utilizar el comando "ping" dado que este nos permite de manera rápida y concisa revisar si existe la comunicación en las Vlans. En primer lugar, se revisa si dicha comunicación se puede lograr entre dispositivos de la misma Vlan.
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/PING%20MISMO%20VLAN.png?raw=true)
+> Imagen - Verificación misma Vlan
+
+Por otro lado, se utilizó el mismo proceso para comprobar la conexión entre dos dispositivos pertenecientes a otra Vlan. Confirmando así la correcta comunicación y configuración de las mismas.
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/PING%20DIF%20VLAN.png?raw=true)
+> Imagen - Verificación diferente Vlan
+
+#### 3.3.5 Verificación servidores WEB Y DNS
+
+Para comprobar el funcionamiento de los servidores pertenecientes a la red "Lan de Servidores" se debe de ingresar a la página web (mcs.net) desde alguno de los PC. Esto de debe de hacer en el apartado de desktop--> Web Browser. Si se puede visualizar la página se puede concluir si correcto funcionamiento.
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/VERIFICACION%20PC%202%20DNS%20y%20WEB%20SERVER.png?raw=true)
+> Imagen - Verificación servidores web y DNS
+
+
+#### 3.3.6 Verificación acceso a página WEB
+
+Con el fin de verificar que todos los hosts pueden acceder a la página WEB se debe de acceder a web browser y buscar la página web mcs.net y verificar que se abra de manera correcta.
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/VERIFICACION%20PC.png?raw=true)
+> Imagen - Verificación Pagina web desde PC
+
+
+#### 3.3.7 Verificación Multilayer Switch
+
+Para verificar la correcta configuración del MultiSW se debe de revisar meticulosamente las vlans asignadas y los puertos troncales. Con esto se puede verificar que está realizando su trabajo de manera correcta y no dando información errónea.
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/VERIFICACION%20MLS.png?raw=true)
+> Imagen - Verificación Multilayer Switch Puertos troncales
+
+
+#### 3.3.8 Verificación Protocolos
+
+##### 3.3.8.1 Verificación OSPF, EIGRP, Redistribute
+
+Para verificar que se configuró de manera correcta el protocolo se deberá utilizar el command line y por medio del comando "show running-config" y revisar la correcta asignación de las redes.
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Verificacion%20OSPF.png?raw=true)
+> Imagen - Verificación OSPF
+
+Se uso dos veces OSPF, uno OSPF 1 que se usa para la IPv4 mientras el OSPF 10 se uso para el IPv6. Tambien se puede ver en la imagen anterior que los 3 protocolos usados, OSPFv4, OSPFv6 y EIGRP estan usando redistribute para poder comunicar la informacion que tienen cada uno.
+
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/EIGRP%20OSPF%20v6.png?raw=true)
+> Imagen - Verificación OSPF y EIGRP
+
+Para verificar que se configuró de manera correcta el protocolo se usa el comando "ping" desde una PC de ESP al servidor web y revisar la correcta ejecución del comando.
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Verificacion%20OSPF%20Ping.png?raw=true)
+> Imagen - Verificación OSPF Ping
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/OSPF%20v4%20Iterno.png?raw=true)
+> Imagen - Verificación OSPF Interno
+
+
+##### 3.3.8.2 Verificación Access List
+
+Para verificar que se configuró de manera correcta el protocolo se deberá conectar al Web Server desde 2 PCs diferentes, una Interna y una de tipo Guest para ver que en las que no tienen acceso, se mostrara Timeout y en las que sí tienen acceso se podrá visualizar la página web.
+ 
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Verificacio%CC%81n%20ACCess%20List%20BOG%20PC%203-4.png?raw=true)
+> Imagen - Verificación Access List ESP PC 7-8
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/%20Verificacio%CC%81n%20Access%20List%20ESP%20PC%207-8.png?raw=true)
+> Imagen - Verificación ACCess List BOG PC 3-4
+
+##### 3.3.8.3 Verificación Tunneling
+
+Para verificar que se configuró de manera correcta el protocolo de tunneling se debera enviar paquetes mediante el PDU y verificar que dichos mensajes se siendo encapsulados a la hora de envio.
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Verificacion%20Tunnel%20PDU.png?raw=true)
+> Imagen - Verificación Tunneling
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Tunnel%20Verif.png?raw=true)
+> Imagen - Verificación Tunneling CLI
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Tunnel%20Otro%20lado.png?raw=true)
+> Imagen - Verificación Tunneling CLI Otro Lado
+
+***
+## 4. RESULTADOS Y ANÁLISIS
+
+### 4.1 Responda  a  cada  una  de  las  preguntas  guíasdel  diseño  estructurado  propuesto  en  clase  y  documente todo el proceso de  desarrollo del esquema de  direccionamiento IPv6e  IPv4propuesto por su equipo y diligencie las tablas de subneteoy direccionamientode la red empresarial.
+
+El equipo optó por crear una tabla de direccionamiento con el fin de consolidar los detalles de dispositivos, VLAN y redes. Esta medida garantizaba disponer de un recurso accesible para consultar la información en caso de problemas durante la configuración y evaluación del proyecto.
+
+En nuestra configuración topológica, empleamos espacios de red con diferentes características: estáticos y variables. Los primeros se configuraron manualmente, mientras que los segundos se definieron mediante el protocolo DHCPv6. La tabla de direccionamiento se enfocó en los dispositivos configurados vía DHCPv6, para distinguir entre los que se configuraron de forma manual y aquellos que recibieron su configuración de manera "automática".
+
+La asignación dinámica o variable tiene sentido para los dispositivos terminales que estan en la red. En un entorno como el que estamos implementando, es improbable que la cantidad de hosts sea tan limitada como en nuestra topología. En una red intranet típica, podría haber miles de hosts, lo cual hace que la configuración manual resulte inviable en esos casos. Además, estos dispositivos tienden a cambiar, aumentar y desaparecer con el tiempo por lo cual configurar cada host manualmente sería ineficaz y poco eficiente. 
+
+Estas con las talas de Subneteo y Direccionamiento:
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/TABLA%20SUBNETEO.png?raw=true)
+> Imagen - Tabla de subneteo.
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/DIRECCIONAMIENTO.png?raw=true)
+> Imagen - Direccionamiento Intranet
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/DIRECCIONAMIENTO%202.png?raw=true)
+> Imagen - Direccionamiento
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Direccionamiento%20Internet.png?raw=true)
+> Imagen- Direccionamiento Internet
+
+
+### 4.2 Presente el  análisis  y  proceso de  configuración  de  los  servicios  de  red  requeridos para  el  correcto funcionamiento de la red empresarial.
+
+En este laboratorio, se ha estructurado una topología de red que consta de dos categorías principales de dispositivos: terminales e intermedios. Estos dispositivos están distribuidos estratégicamente en varias redes.Dentro de la categoría de dispositivos terminales, encontramos una variedad de equipos que incluyen 8 PCs, 4 impresoras y 4 IP Phones. Estos dispositivos están ubicados en las redes "Intranet BOG" y "Intranet MAD". Además, en estas redes se encuentran 3 servidores que desempeñan un papel fundamental en el funcionamiento de la red. Por otro lado, en la categoría de dispositivos intermedios, contamos con 6 switches distribuidos de la siguiente manera: 3 en la red "Intranet BOG", 2 en la red "Intranet MAD" y 1 en la red "LAN Servidores". Además, se incorpora un multilayer switch en la red "Intranet MAD" y un router que actúa como punto de conexión entre "Intranet MAD" y la red WAN de Internet. También, se utilizan 4 routers específicos para la conexión a Internet.
+
+La configuración de estos dispositivos implica asignar direcciones IP, máscaras de subred y configuración de puertos de enlace. Para lograrlo, se utilizan protocolos de asignación como DHCP o configuración manual. Los servidores DHCP se implementan en las redes Intranet para lograr una rápida configuración de los hosts. Los PCs y las impresoras también hacen uso de DHCP. La configuración especial del switch requiere investigar y ajustar su información de direccionamiento. Luego, se habilitan los servicios DHCP en las puertas de enlace de las Intranets, donde se configuran las respectivas VLAN con puertas de enlace, servidores DNS, direcciones IP y máscaras de subred.
+
+En los servidores web, se activan los servicios HTTP y se cargan archivos para su visualización. El Multilayer Switch se configura mediante la creación de VLAN, asignación de direcciones IP y configuración de puertos troncales. Se habilita el enrutamiento IP y se conecta con el router para posibilitar el enrutamiento de paquetes. En este escenario, se opta por el protocolo OSPF para lograr un enrutamiento eficiente, el cual se configura en routers, servidores y el Multilayer Switch.
+
+Un aspecto clave de este laboratorio es la implementación de IPv6 en todas las redes internas, específicamente a través del protocolo de enrutamiento OSPF. Esto permite que los dispositivos en "Intranet BOG" y "Intranet MAD" se comuniquen eficazmente utilizando direcciones IPv6. Sin embargo, en la red WAN de Internet, se continúa utilizando IPv4, y se emplean tanto el protocolo OSPF como EIGRP para facilitar el enrutamiento de los paquetes a través de la red global.Además de la configuración de direccionamiento IPv6, se lleva a cabo la configuración de rutas estáticas para IPv6, lo que proporciona una mayor flexibilidad en el enrutamiento de datos dentro de la red. Un componente esencial en esta configuración es la implementación de un túnel punto a punto manual, que permite la comunicación entre redes IPv6 e IPv4, logrando así la coexistencia de ambas versiones del protocolo en la red. Además, se utiliza el enfoque de "dual stack", que permite que los dispositivos sean compatibles con IPv4 e IPv6 simultáneamente, lo que garantiza una transición suave entre ambas tecnologías. La redistribución de rutas también desempeña un papel importante en este laboratorio, ya que facilita el intercambio de información de enrutamiento entre los diferentes protocolos utilizados, asegurando así una conectividad eficiente y coherente en toda la red.
+
+Finalmente, se hacen uso de las Listas de Control de Acceso (ACL) para controlar y permitir o denegar el acceso de los diferentes dispositivos al servidor web. Estos ACL se configuran en las interfaces de entrada de los routers de BOGOTÁ y MADRID, como parte de las medidas de seguridad implementadas en la red.
+
+
+### 4.3 Compare el flujo bidireccional de datos generado al acceder al Servido Web por el puerto 80 y 443 desde los PC1 y PC6 utilizando un navegador Web. Justifique su análisis utilizando capturas con el simulador y los filtros de paquetes de Cisco Packet Tracer.
+
+
+Con el fin se comprobar el flujo bidireccional de datos cuando el Pc1 y PC6 acceden a la pagina web, es nesesario utilizar la herramienta de simulacion de cisco packet tracer. La cual nos permite ver graficamente y detalladamente el mocimiento bidireccional que se mueve a traves de la topologia para accedes al servidor DNS. Para dar comienzo a la simulacion se deve de activar e ingresar a a uno de los PC's, ingresar al apartado de WEB BROWSER y se haga el request para acceder al dominio creado (https://msj.net).
+
+### 4.3.1 Flujo bidireccional PC1-Pagina WEB
+
+Una vez activada la herramienta de simulacion, se tiene que activar la simulacion y se podra observar graficamente como el request generado por el Pc1 se mueve a traves de la topologia hasta llegar al servidor DNS y se devuelve hasta el PC1 nuevamente. Esto nos permite observar y analisar el flujo de datos.
+
+En primer lugar, se puede observar como el PC1 crea un DNS query con destino el servidor DNS.
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/Request%20Pc1-Web%20Server.png)
+> Imagen- flujo bidireccional pc1-pagina web
+
+Este usa su default gateway(en este caso SW2) para mandar el query y dar comienzo al flujo de datos.
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/Pc1%20Router%20Bog-Sw2%20Red%20Web.png)
+> Imagen- flujo bidireccional pc1-pagina web
+
+El query se mueve a través de los Sw para poder llegar al Sw que le dará la salida de la red Intranet a la cual pertenece.
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/Salida%20PC1%20de%20Intranet%20Bog.png)
+> Imagen- flujo bidireccional pc1-pagina web
+
+El query sale de la topología y llega al Router_BOG donde se lee su información donde se saca su destino, el cual en este caso es el Sw de la "LAN de Servidores".
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/Pc1%20Router%20Bog-Sw2%20Red%20Web.png)
+> Imagen- flujo bidireccional pc1-pagina web
+
+El query llega al Sw que controla los servidores y lo manda al servidor DNS.
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/Llegada%20PC1%20request%20al%20DNS%20Server.png)
+> Imagen- flujo bidireccional pc1-pagina web
+
+El query llega al servidor DNS para acceder al dominio y manda una respuesta.
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/Llegada%20PC1%20request%20al%20DNS%20Server.png)
+> Imagen- flujo bidireccional pc1-pagina web
+
+La respuesta se devuelve por el mismo camino, el cual tomo el query para llegar al servidor.
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/DNS%20response%20PC1%20request%20.png)
+> Imagen- flujo bidireccional pc1-pagina web
+
+La respuesta llega al PC1 y se le da acceso al HTML.
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/Coneccion%20Pc1%20web%20server.png)
+> Imagen- flujo bidireccional pc1-pagina web
+
+### 4.3.2 Flujo bidireccional PC6-Pagina WEB
+
+Una vez activada la herramienta de simulacion, se tiene que activar la simulacion y se podra observar graficamente como el request generado por el Pc6 se mueve a traves de la topologia hasta llegar al servidor DNS y se devuelve hasta el PC6 nuevamente. Esto nos permite observar y analisar el flujo de datos.
+
+
+Se crea un query en el Pc6 para acceder al servidor DNS.
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/Request%20Pc5-Web%20Server.png)
+> Imagen- flujo bidireccional pc6-pagina web
+
+El query a través del Sw6 llega al multilayer switch para salir de la intranet.
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/Salida%20PC6%20de%20Intranet%20MAD%20-%20Router%20R2_ESP.png)
+> Imagen- flujo bidireccional pc6-pagina web
+
+El query sale de la intranet y llega al Router2_ESP el cual mandara la informacion al router ISP_ESP donde esta el tunnel que cambiara si informacion IPV6 a IPv4 para darle paso por la WAN INTERNET.
+
+![Imagen](https://github.com/Sloac21/WikiLab1/blob/1092386c8b720ca04b933276376925461c65c0ad/Flujo%20bidireccional%20Pc6-Pagina%20web%203.png)
+> Imagen- flujo bidireccional pc6-pagina web
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/cc2910994231a902c93bbf00fcbb59c318d41fad/Tunnel%20Pc6%20request.png)
+> Imagen- flujo bidireccional pc6-pagina web
+
+El query se desplaza por el internet llegando al Router_Bogota el cual descomprime la informacion IPv4 y la vuelve IPv6 que le dará paso a la red "LAN Servidores".
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/PC6%20Request%20-%20wan%20Internet.png)
+> Imagen- flujo bidireccional pc6-pagina web
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/06337d3d6e0f0fe1b228391f7efdbf49d4867a24/Salida%20Tunnel%20Pc6.png)
+> Imagen- flujo bidireccional pc6-pagina web
+
+El query llega al servidor DNS para acceder al dominio y manda una respuesta.
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/PC6%20Request%20-%20DNS%20Server.png)
+> Imagen- flujo bidireccional pc6-pagina web
+
+La respuesta se devuelve por el mismo camino, el cual tomo el query para llegar al servidor.
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/DNS%20response%20Pc6%20request.png)
+> Imagen- flujo bidireccional pc6-pagina web
+
+La respuesta llega al PC y se le da acceso al HTML.
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/Llegada%20PC6%20request%20al%20DNS%20Server.png)
+> Imagen- flujo bidireccional pc6-pagina web
+
+***
+## 5. Retos y Recomendaciones del grupo de trabajo
+
+El desarrollo del presente laboratorio presento diversas dificultades principalmente generadas por la falta de informacion en linea sobre los temas que se trataron dentro del proyecto. Para empezar, la primera dificultad con la que se encontro el equipo de trabajo fue con la configuracion del servicio DCHPv6, mas especificamente Stateless SLAAC DHCP. Este problema surgio al momento de configurar el servicio dentro del servidor DHCP presente en la topologia de la intranet de bogota ya que, a pesar de haber configurado exitosamente el servidor y las banderas dentro de cada interfaz del router, no se logro encontrar un documento o recurso en linea que explicara exactamente la configuracion que se debia seguir dentro del router (ademas de las banderas mencionadas anteriormente) al momento de trabajar un Stateless SLAAC SHCP. Para resolver este reto se requirio asistir a tutorias con el profesor a cargo de dirigir el laboratorio donde se encontro que la configuracion faltante era la creacion de las DCHP POOLs dentro del router.
+
+La siguiente dificultad, siendo probablemente el mayor reto presentado dentro del desarrollo consistio en una serie de problemas presentados con el software "Cisco Packet Tracer" en su version 8.2.1. Estos problemas se centraron en un Bug presentado por el programa al momento de guardar, cerrar y volver a abrir un proyecto, especificamente el Bug aparecia algunas veces al momento de reabrir un proyecto guardado pudiendose observar la pantalla emergente mostrada en la siguiente imagen.
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/bug.png)
+> Imagen- Bug Packet Tracer
+
+EL grupo se percato de que luego de que se generara este error algunas de las configuraciones realizadas (guardadas previamente utilizando el comando copy running-config startup-config) fueron borradas y el funcionamiento de la tolopogia alterado. En este punto se presentaron diversos problemas relacionados con el funcionamiento alterado y sin sentido de la topologia, ya que luego de revisar y reconfigurar los comandos borrados se analizo el funcionamiento de la red por medio de la herramienta "Simulation" realizando pings a diferentes hosts en redes distintas encontrando, por ejemplo, que el MLSW de la intranet de Madrid solamente era capaz de soportar 1 dispositivo vecino por cada Vlan dentro de su tabla "IPv6 Neighbors" al momento de realizar Neighbor Discovery. Mas especificamente, el primer host de cada vlan que tratara de comunicarse con el MLSW seria el que quedaria registrado en la tabla de vecinos, los demas se quedarian infinitamente dentro de el proceso de Neighbor Solicitation y Neighbor Advertisement pero nunca siendo registrados ni aceptados dentro de la tabla de vecinos IPv6. Se presentaron mas errores luego de que el grupo se econtrara con el Bug, sin enmbargo el mencionado anteriormente fue el mayor reto presentado a lo largo de todo el desarrollo del proyecto y se logro resolver volviendo a una copia del proyecto previa a la que presento el Bug y realizando distintas copias del mismo tratando de en cada una reconstruir el trabajo realizado. Cabe recalcar que la razon de realizar distintas copias se debio que cada vez que se realizaba la configuracion de enrutamiento dentro del MLSW volvia a aparecer el Bug por lo tanto el grupo de trabajo necesitaba un backup en caso de no poder volver a una copia anterior. EL archivo log del Bug presentado se encuentra anexo dentro del repositorio y su direccion se puede encontrar en las referencias[7].
+
+Finalmente, aunque de igual manera sumamente significativo, el equipo presenta diversas sugerencias para aquellas personas que deseen utilizar el presente informe en calidad de fuente de inspiración o manual en futuros proyectos. En un enfoque general, se recomienda abordar tareas similares con una meticulosa atención al detalle al momento de llevar a cabo adiciones o modificaciones en la configuración del marco de trabajo. Es crucial mantener una secuencia lógica, establecer conexiones coherentes entre los dispositivos y mantener un registro preciso de los datos gestionados, tales como direcciones IP, tablas de enrutamiento y Vlans. Estos procedimientos revisten una gran importancia, no solamente en términos de ahorro de tiempo valioso, sino también para facultar al equipo en la identificación de cada componente tanto en la estructura como en el proyecto, en caso de que surjan fallos o dificultades inesperadas. La eficiente organización de estos aspectos ha propiciado la rápida corrección o solución de cualquier problema o error en la configuración que pudiese emerger en el seno de la estructura.
+
+***
+## 6. Conclusiones
+
+La ejecución del proyecto final ha resultado en un éxito, lo que refleja un crecimiento sustancial en nuestra experiencia. Abordamos con éxito las complejas demandas de la topología de red, al igual, que la coexistencia de redes ipv4 y ipv6. Nuestra topología de red facilitó la comunicación efectiva entre los dispositivos, tanto dentro como fuera de sus respectivas redes, lo cual fue una gran victoria para nosotros.
+
+Resolvimos con precisión las interrogantes planteadas por el profesor en el documento y logramos cumplir de manera satisfactoria los objetivos que nuestro equipo de trabajo se había propuesto. La creación y configuración del Multilayer Switch, junto con la implementación de los protocolos OSPF, eigrp, redistrubute,tunneling, entre otros. Esto nos permitió proporcionar los diferentes servicios necesarios para la topología, lo que facilitó la simulación y el análisis detallado de los flujos de datos.
+
+A pesar de los desafíos y obstáculos que encontramos durante el proyecto, nuestro equipo demostró su capacidad para superarlos y proponer soluciones eficaces y ágiles. Es importante destacar que queremos expresar nuestro agradecimiento por el material didáctico y las herramientas proporcionadas durante el curso, ya que desempeñaron un papel crucial en el éxito de este proyecto. En particular, la informacion y documentaciosn que se nos brindó pór el docente. Lo que nos dios una amplia gama de herramientas, conocimientos y estrategias que resultaron fundamentales para abordar proyectos de este tipo de manera más efectiva y eficiente.
+***
+
+***
+## 7. Referencias
+
+[1] J. M. Aranda, "LA2 - Redes y Servicios IPv4_v2.0", 2023, Documento Laboratorio No. 1, Chía, Colombia.
+
+[2] J. M. Aranda, "Lecture#2", DHCPv4, NAT, ACL . Slides, Chía, Colombia, Content Library.
+
+[3] “Configure InterVLAN Routing on Layer 3 Switches,” Cisco, Sep. 2023. https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/41860-howto-L3-intervlanrouting.html (accessed Sep. 29, 2023).
+
+[4] S. Empson, “Configuration Example: IPv6 Inter-VLAN Communication > Implementing Inter-VLAN Routing | Cisco Press,” Ciscopress.com, 2020. https://www.ciscopress.com/articles/article.asp?p=3004580&seqNum=5 (accessed Sep. 29, 2023).
+‌
+[5] Rodriguez, S. (2020). Protocolo de Enrutamiento OSPF Packet Tracer [YouTube Video]. In YouTube. https://www.youtube.com/watch?v=0sWL3SuF3qQ
+
+[6] JLSOFTWARE, “Dhcp y Vlans Ipv4 en Switch multicapa | 2021 Cisco Packet Tracer,” YouTube. Feb. 25, 2021. [YouTube Video]. Available: https://www.youtube.com/watch?v=13ksikxagQw
+
+[7]
+Log Bug Cisco Packet Tracer - https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/crash.dmp.log.
