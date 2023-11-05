@@ -153,6 +153,10 @@ Es importante recalcar que se debio configurar el servicio DHCP para asignar rut
 
 #### 3.2.5 Configuración protocolos
 
+##### 3.2.5.1 Configuración Protocolo SNMP
+
+Para poder implementar y utilizar el protocolo SNMP (Simple Network Management Protocol) simplemente se realizara una corta configuracion dentro de cada uno de los dispositivos que se quieran monitorear y administrar. En este caso, se realizara la configuracion para los routers correspondientes a cada una de las intranets utilizando los comandos #snmp-server community public RO y #snmp-server community private RW. El primer comando esta construido por "snmp-server community" seguido por "public" que corresponde a la cadena de comunidad que luego sera necesaria para poder realizar la conexion de este dispositivo con el administrador, y finalmente "RO" que asigna esta cadena de comunidad como de "solo lectura". El siguiente comando tiene una estructura igual, donde los unicos parametros que cambian son la cadena de comunidad y el parametro "RW" el cual indica que esa cadena es de lectura y escritura.
+
 
 ##### 3.2.5.1 Configuración Protocolo OSPF
 
