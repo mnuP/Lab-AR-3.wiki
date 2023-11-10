@@ -157,6 +157,8 @@ Es importante recalcar que se debio configurar el servicio DHCP para asignar rut
 
 Para poder implementar y utilizar el protocolo SNMP (Simple Network Management Protocol) simplemente se realizara una corta configuracion dentro de cada uno de los dispositivos que se quieran monitorear y administrar. En este caso, se realizara la configuracion para los routers correspondientes a cada una de las intranets utilizando los comandos #snmp-server community public RO y #snmp-server community private RW. El primer comando esta construido por "snmp-server community" seguido por "public" que corresponde a la cadena de comunidad que luego sera necesaria para poder realizar la conexion de este dispositivo con el administrador, y finalmente "RO" que asigna esta cadena de comunidad como de "solo lectura". El siguiente comando tiene una estructura igual, donde los unicos parametros que cambian son la cadena de comunidad y el parametro "RW" el cual indica que esa cadena es de lectura y escritura.
 
+Ademas de esto, el documento guia indica que debe haber una restriccion en donde solamente los dispositivos de la VLAN "internal" de cada intranet deben ser capaces de hacer uso de estre protocolo. Para esto se hara uso de una lista de control de acceso que se configurara en cada intranet. El detalle de esta configuracion se puede encontrar en el numeral 3.2.5.4.
+
 
 ##### 3.2.5.1 Configuración Protocolo OSPF
 
@@ -240,7 +242,7 @@ redistribute static.
 
 ##### 3.2.5.4 Access List
 
-Teniendo en cuenta que nos solicitan filtrado de paquetes, se debera usar y configurar el Access List (ACL), de esta forma se podra dar acceso y denegacion a los servicios propuestos en el problema del laboratorio, para esto mismo se debera configurar el mismo en el router con las reglas estipuladas para darle su comportamiento deseado. Para esto mismo primeros crearemos el ACL para IPv6 dandole un nombre (ipv6-acl) para despues poder asignarlo a cada una de las interfaces requeridas, en este caso Fa0/0.10 y Fa0/0.20, para seguidamente aclarar si se aplicaria a la entrada de paquetes o a la salida de paquetes.
+Teniendo en cuenta que nos solicitan filtrado de paquetes, se debera usar y configurar el Access List (ACL), de esta forma se podra dar acceso y denegacion a los servicios propuestos en el problema del laboratorio, para esto mismo se debera configurar el mismo en el router con las reglas estipuladas para darle su comportamiento deseado. Para esto mismo primero crearemos el ACL para IPv6 dandole un nombre (ipv6-acl) para despues poder asignarlo a cada una de las interfaces requeridas, en este caso Fa0/0.10 y Fa0/0.20, para seguidamente aclarar si se aplicaria a la entrada de paquetes o a la salida de paquetes.
 
 Para esto mismo deberemos darle las direcciones IPv6 de origen y destino, donde ademas se podra agregarle los puertos que seran usados por ACL para mayor versatilidad en su funcionamiento y ser mas preciso en sus reglas de acceso o salida. Una ves creado el ACL con sus respectivas reglas, se debera asignar dicho ACL al dispositivo, e interfaces mencionadas anteriormente, que va a monitoriear y filtrar el trafico. Se configuro de la siguiente manera: 
 
@@ -250,10 +252,17 @@ deny tcp 2001:1200:A1:2::/64 host 2001:1200:C1:1::2 eq 443
 
 deny tcp 2001:1200:A1:1::/64 host 2001:1200:C1:1::2 eq www
 
+permit udp 2001:1200:A1:2::/64 host 2001:1200:A1:2::1 eq snmp
+
+deny udp any any eq snmp
+
 permit tcp any any
+
+permit udp any any
 
 permit ipv6 any any
 
+Entre otras reglas (Utilizadas principalmente en para gestionar el trafico hacia el servidor web), podemos resaltar la 3 y 4, las cuales nos ayudaran para poder negar el uso del protocolo SNMP a los dispositivos de la VLAN "User", solo permitiendo a los de la VLAN "Internal" el uso de esta funcion, ademas no permiten el uso de este protocolo a dispositivos externos a la intranet.
 
 ### 3.3 Verificación General
 
