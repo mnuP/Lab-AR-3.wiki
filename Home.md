@@ -391,7 +391,7 @@ Para verificar que se configuró de manera correcta el protocolo de tunneling se
 ***
 ## 4. RESULTADOS Y ANÁLISIS
 
-### 4.1 Responda  a  cada  una  de  las  preguntas  guíasdel  diseño  estructurado  propuesto  en  clase  y  documente todo el proceso de  desarrollo del esquema de  direccionamiento IPv6e  IPv4propuesto por su equipo y diligencie las tablas de subneteoy direccionamientode la red empresarial.
+### 4.1 Esquema de  direccionamiento IPv6 e IPv4 propuesto por el equipo.
 
 El equipo optó por crear una tabla de direccionamiento con el fin de consolidar los detalles de dispositivos, VLAN y redes. Esta medida garantizaba disponer de un recurso accesible para consultar la información en caso de problemas durante la configuración y evaluación del proyecto.
 
