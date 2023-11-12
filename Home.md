@@ -300,7 +300,7 @@ ipv6 access-list firewall
 
  permit ipv6 any any
 
-Y finalmente se asignaron cada una de estas listas a las interfaces "externas", las que se comunicaban con el internet o DMZ. Gracias a esto se logra efectuar una comunicacion y acceso a los servicios DNS y WEB para cada una de las intranets, y se inhabilitan acciones como PINGs entre intranets para prevencion de ataques y uso de protocolos como SNMP desde una intranet EXTERNA lo cual, de poder hacerce, podria representar una amenaza.
+Y finalmente se asignaron cada una de estas listas a las interfaces "externas", las que se comunicaban con el internet ó DMZ. Gracias a esto se logra efectuar una comunicacion y acceso a los servicios DNS y WEB para cada una de las intranets, y se inhabilitan acciones como PINGs entre intranets para prevencion de ataques ó uso de protocolos como SNMP desde una intranet EXTERNA lo cual, de poder hacerce, podria representar una amenaza.
 
 ### 3.3 Verificación General
 
