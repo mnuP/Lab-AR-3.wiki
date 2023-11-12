@@ -264,7 +264,7 @@ permit ipv6 any any
 
 Entre otras reglas (Utilizadas principalmente en para gestionar el trafico hacia el servidor web), podemos resaltar la 3 y 4, las cuales nos ayudaran para poder negar el uso del protocolo SNMP a los dispositivos de la VLAN "User", solo permitiendo a los de la VLAN "Internal" el uso de esta funcion, ademas no permiten el uso de este protocolo a dispositivos externos a la intranet.
 
-##### 3.2.6 FireWall
+#### 3.2.6 FireWall
 
 Con el objetivo de implementar un sistema de seguridad dentro de la red empresarial de Cisco Packet Tracer se realizo una configuracion de un FireWall basico con distintas reglas para negar o permitir el trafico. 
 
