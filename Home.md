@@ -277,6 +277,10 @@ ipv6 access-list firewall
  permit tcp any any eq www
 
  permit ipv6 2001:1200:C1:1::/64 any
+ 
+ permit ipv6 2001:1200:B1::/48 2001:1200:A1:1::/64
+
+ permit ipv6 2001:1200:B1::/48 2001:1200:A1:2::/64
 
  deny ipv6 any 2001:1200:A1:1::/64
 
@@ -294,13 +298,17 @@ ipv6 access-list firewall
 
  permit ipv6 2001:1200:C1:1::/64 any
 
+ permit ipv6 2001:1200:A1::/48 2001:1200:B1:1::/64
+
+ permit ipv6 2001:1200:A1::/48 2001:1200:B1:2::/64
+
  deny ipv6 any 2001:1200:B1:1::/64
 
  deny ipv6 any 2001:1200:B1:2::/64
 
  permit ipv6 any any
 
-Y finalmente se asignaron cada una de estas listas a las interfaces "externas", las que se comunicaban con el internet ó DMZ. Gracias a esto se logra efectuar una comunicacion y acceso a los servicios DNS y WEB para cada una de las intranets, y se inhabilitan acciones como PINGs entre intranets para prevencion de ataques ó uso de protocolos como SNMP desde una intranet EXTERNA lo cual, de poder hacerce, podria representar una amenaza.
+Y finalmente se asignaron cada una de estas listas a las interfaces "externas", las que se comunicaban con el internet ó DMZ. Gracias a esto se logra efectuar una comunicacion y acceso a los servicios DNS y WEB para cada una de las intranets, y se inhabilitan acciones como PINGs que vengan desde una red distinta a intranet de madrid o bogota para prevencion de ataques ó uso de protocolos como SNMP desde una intranet EXTERNA lo cual, de poder hacerce, podria representar una amenaza.
 
 ### 3.3 Verificación General
 
@@ -425,6 +433,10 @@ Para verificar que se configuró de manera correcta el protocolo de tunneling se
 
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Tunnel%20Otro%20lado.png?raw=true)
 > Imagen - Verificación Tunneling CLI Otro Lado
+
+##### 3.3.8.3 Verificación SNMP (Comandos GET y SET) y Firewall
+
+
 
 ***
 ## 4. RESULTADOS Y ANÁLISIS
