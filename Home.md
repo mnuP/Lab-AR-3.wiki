@@ -1,4 +1,4 @@
-# Laboratorio de Redes y Comunicación de Datos #2
+# Laboratorio de Redes y Comunicación de Datos #3
 
 ***
 
@@ -263,6 +263,44 @@ permit udp any any
 permit ipv6 any any
 
 Entre otras reglas (Utilizadas principalmente en para gestionar el trafico hacia el servidor web), podemos resaltar la 3 y 4, las cuales nos ayudaran para poder negar el uso del protocolo SNMP a los dispositivos de la VLAN "User", solo permitiendo a los de la VLAN "Internal" el uso de esta funcion, ademas no permiten el uso de este protocolo a dispositivos externos a la intranet.
+
+##### 3.2.6 FireWall
+
+Con el objetivo de implementar un sistema de seguridad dentro de la red empresarial de Cisco Packet Tracer se realizo una configuracion de un FireWall basico con distintas reglas para negar o permitir el trafico. 
+
+Este firewall esta enfocado en permitir el acceso a los servicios web y DNS en el DMZ y la proteccion de cada intranet frente a las "Areas" publicas. Para lograr esto se realizo la siguiente configuracion en el Router de Bogota:
+
+ipv6 access-list firewall
+
+ permit tcp any any eq 443
+
+ permit tcp any any eq www
+
+ permit ipv6 2001:1200:C1:1::/64 any
+
+ deny ipv6 any 2001:1200:A1:1::/64
+
+ deny ipv6 any 2001:1200:A1:2::/64
+
+ permit ipv6 any any
+
+Y seguidamente se configuro su equivalente para la red de madrid:
+
+ipv6 access-list firewall
+
+ permit tcp any any eq 443
+
+ permit tcp any any eq www
+
+ permit ipv6 2001:1200:C1:1::/64 any
+
+ deny ipv6 any 2001:1200:B1:1::/64
+
+ deny ipv6 any 2001:1200:B1:2::/64
+
+ permit ipv6 any any
+
+Y finalmente se asignaron cada una de estas listas a las interfaces "externas", las que se comunicaban con el internet o DMZ. Gracias a esto se logra efectuar una comunicacion y acceso a los servicios DNS y WEB para cada una de las intranets, y se inhabilitan acciones como PINGs entre intranets para prevencion de ataques.
 
 ### 3.3 Verificación General
 
