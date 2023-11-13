@@ -308,7 +308,7 @@ ipv6 access-list firewall
 
  permit ipv6 any any
 
-Y finalmente se asignaron cada una de estas listas a las interfaces "externas", las que se comunicaban con el internet ó DMZ. Gracias a esto se logra efectuar una comunicacion y acceso a los servicios DNS y WEB para cada una de las intranets, y se inhabilitan acciones como PINGs que vengan desde una red distinta a intranet de madrid o bogota para prevencion de ataques ó uso de protocolos como SNMP desde una intranet EXTERNA lo cual, de poder hacerce, podria representar una amenaza. De esta forma solamente se permitiran la comunicacion entre Intranets (Bogota y Madrid) y el uso de servicios WEB y DNS, y se bloqueara, en caso de haber otras intranets, la comunicacion desde intranets externas distintas a madrid y bogota.
+Y finalmente se asignaron cada una de estas listas a las interfaces "externas", las que se comunicaban con el internet ó DMZ. Gracias a esto se logra efectuar una comunicacion y acceso a los servicios DNS y WEB para cada una de las intranets, y se inhabilitan acciones como PINGs que vengan desde una red distinta a intranet de madrid o bogota para prevencion de ataques ó uso de protocolos como SNMP desde una intranet EXTERNA lo cual, de poder hacerce, podria representar una amenaza. De esta forma solamente se permitiran la comunicacion entre Intranets (Bogota y Madrid) y el uso de servicios WEB y DNS, y se bloqueara, en caso de haber otras intranets, la comunicacion desde intranets externas distintas a madrid y bogota. Cabe recalcar que la configuracion del ACL en el numeral 3.2.5.4 tambien hace parte del sistema de Firewall, principalmente permitiendo o denegando el uso de los servicios de SNMP ya que no dejara que los dispositivos de cada intranet modifiquen o adquieran informacion de intranets distintas a las suyas.
 
 ### 3.3 Verificación General
 
@@ -434,7 +434,7 @@ Para verificar que se configuró de manera correcta el protocolo de tunneling se
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Tunnel%20Otro%20lado.png?raw=true)
 > Imagen - Verificación Tunneling CLI Otro Lado
 
-##### 3.3.8.3 Verificación protocolo SNMP (Comandos GET y SET)
+##### 3.3.8.3 Verificación protocolo SNMP (Comandos GET y SET y Firewall) 
 
 Para realizar la verificacion del funcionamiento de SNMP se tomaran ejemplos desde los PCs 1 y 2 de Bogota y Madrid respectivamente. Empezando por bogota al momento de acceder al PC1 al apartado de "MIB Browser" se procedera a acceder al router de bogota introduciendo la informacion de direccion, puerto, comunidad de escritura y lectura y version. Seguidamente vamos a navegar por el arbol MIB hasta encontrarnos con el objeto de "SysDescr" el cual vamos a consultar utilizando la operacion GET. A partir de esto nos encontramos con un mensaje de error lo cual quiere decir que el ACL configurado para no dejar acceder al protocolo SNMP a los dispositivos de la VLAN Guest esta funcionando perfectamente ya que el PC1 hace parte de esta red.
 
