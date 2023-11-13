@@ -308,7 +308,7 @@ ipv6 access-list firewall
 
  permit ipv6 any any
 
-Y finalmente se asignaron cada una de estas listas a las interfaces "externas", las que se comunicaban con el internet ó DMZ. Gracias a esto se logra efectuar una comunicacion y acceso a los servicios DNS y WEB para cada una de las intranets, y se inhabilitan acciones como PINGs que vengan desde una red distinta a intranet de madrid o bogota para prevencion de ataques ó uso de protocolos como SNMP desde una intranet EXTERNA lo cual, de poder hacerce, podria representar una amenaza.
+Y finalmente se asignaron cada una de estas listas a las interfaces "externas", las que se comunicaban con el internet ó DMZ. Gracias a esto se logra efectuar una comunicacion y acceso a los servicios DNS y WEB para cada una de las intranets, y se inhabilitan acciones como PINGs que vengan desde una red distinta a intranet de madrid o bogota para prevencion de ataques ó uso de protocolos como SNMP desde una intranet EXTERNA lo cual, de poder hacerce, podria representar una amenaza. De esta forma solamente se permitiran la comunicacion entre Intranets (Bogota y Madrid) y el uso de servicios WEB y DNS, y se bloqueara, en caso de haber otras intranets, la comunicacion desde intranets externas distintas a madrid y bogota.
 
 ### 3.3 Verificación General
 
@@ -434,8 +434,27 @@ Para verificar que se configuró de manera correcta el protocolo de tunneling se
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Tunnel%20Otro%20lado.png?raw=true)
 > Imagen - Verificación Tunneling CLI Otro Lado
 
-##### 3.3.8.3 Verificación SNMP (Comandos GET y SET) y Firewall
+##### 3.3.8.3 Verificación protocolo SNMP (Comandos GET y SET)
 
+Para realizar la verificacion del funcionamiento de SNMP se tomaran ejemplos desde los PCs 1 y 2 de Bogota y Madrid respectivamente. Empezando por bogota al momento de acceder al PC1 al apartado de "MIB Browser" se procedera a acceder al router de bogota introduciendo la informacion de direccion, puerto, comunidad de escritura y lectura y version. Seguidamente vamos a navegar por el arbol MIB hasta encontrarnos con el objeto de "SysDescr" el cual vamos a consultar utilizando la operacion GET. A partir de esto nos encontramos con un mensaje de error lo cual quiere decir que el ACL configurado para no dejar acceder al protocolo SNMP a los dispositivos de la VLAN Guest esta funcionando perfectamente ya que el PC1 hace parte de esta red.
+
+![Imagen ](https://github.com/mnuP/Lab-AR-3/blob/main/Screenshot%202023-11-12%20185450.png)
+> Imagen - Verificación SNMP GET desde Intranet Bogota y ACL Negando SNMP
+
+Seguidamente se realiza el mismo procedimiento desde el PC2, esta vez desde la intranet de Madrid. Al momento de intentar acceder al objeto "SysDescr" utilizando la operacion GET obtenemos:
+
+![Imagen ](https://github.com/mnuP/Lab-AR-3/blob/main/dddd.png)
+> Imagen - Verificación SNMP GET desde Intranet Madrid y ACL Permitiendo SNMP
+
+A su vez, podemos utilizar la operacion SET para modificar alguno de los atributos del dispositivo, en este caso se realizara una modificacion al nombre o "SysName" teniendo como resultado el nombre de "principal_De_Madrid", esto se puede observar a continuacion.
+
+![Imagen ](https://github.com/mnuP/Lab-AR-3/blob/main/set.png)
+> Imagen - Verificación SNMP SET desde Intranet Madrid y ACL Permitiendo SNMP
+
+Finalmente se realizara una comprobacion de acceso al router de Bogota desde la intranet de madrid, un proceso que no deberia estar permitido y cuya funcionalidad reside en un ACL configurado en los routers. Para esto desde el PC2 de madrid se ingresa la informacion para acceder al router de Bogota y se obtiene un mensaje negativo indicando que no fue posible esta operacion, esto nos indica que el funcionamiento del ACL es correcto.
+
+![Imagen ](https://github.com/mnuP/Lab-AR-3/blob/main/ext.png)
+> Imagen - Verificación SNMP GET externo desde Intranet Madrid y ACL Negando SNMP
 
 
 ***
