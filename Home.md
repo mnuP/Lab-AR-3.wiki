@@ -4,7 +4,7 @@
 
 ## 1. Introducción
 
-En el segundo laboratorio del curso de Administración de Redes, se le asignó al grupo de trabajo trabajar en una topología de red donde se quería repasar los conocimientos de redes LAN-WAN y routing IPv4-IPv6 vistos en el curso "Redes y Comunicación de Datos". Además, se esperaba la implementación de los conocimientos vistos a lo largo de las clases e investigados con el fin de desarrollar y cumplir con todos los requisitos propuestos en el laboratorio. Cabe recalcar que uno de los principales objetivos de este laboratorio es lograr implementar redes IPv6 y que coexistan con redes IPv4, a partir de su debido enrutamiento, protocolo y configuración. La topología debía ser desarrollada en la herramienta Cisco Packet Tracer, donde se debían crear 3 redes LAN: "Intranet BOG", "Intranet MAD" y "LAN Servidores", las cuales se encontraban conectadas entre sí por medio de una red WAN llamada "Internet". Es pertinente mencionar, que se realizo una revision general y expecifica del las istrucciones, recomendacion, fuentes y pasos mencionados en la documentacion dada para el desarrollo del la topologia, para cumplir con todos los requsitos y poder cumplir de manera sactifactoria con todos los items requeridos o mencionados en la rubrica de evaluacion.
+En el tercer laboratorio del curso de Administración de Redes, se le asignó al grupo de trabajo trabajar en una topología de red previa implementando nuevos servicio, ademas de investigar e implementar una topologia de red empresarial utilizando mininet. Se esperaba la implementación de los conocimientos vistos a lo largo de las clases e investigados con el fin de desarrollar y cumplir con todos los requisitos propuestos en el laboratorio. Cabe recalcar que uno de los principales objetivos de este laboratorio es lograr modificar la topologia de packet tracer creada en el laboratorio pasado (LAB#2) para poder implementar servicios de administracion y seguridad en redes ademas de aprender sobre creacion de redes empresariales en nuevas herramientas como mininet. 
 
 
 ***
@@ -143,24 +143,16 @@ Después de completar esta configuración, se puede proceder a configurar el ser
 > Imagen - Configuracion Avanzada servidor DNS
 
 
-#### 3.2.4 Configuración Avanzada IP Phones
+#### 3.2.4 Configuración protocolos
 
-Los teléfonos-IP son una herramienta muy útil en una red empresarial porque permiten las llamadas de voz entre usuarios de la red y reducen los costos. Para lograr esto, se llevó a cabo una configuración compleja que incluyó no solo la conexión IP-Phone, sino también la preparación de todo el entorno, incluidos interruptores, routers y servicios DHCPv6, para permitir el uso de esta herramienta. El primer paso es ajustar las interfaces de los interruptores a los teléfonos, en particular ejecutando el comando "switchport voice vlan40" en las interfaces fa0/21-24. La configuración de los routers es un proceso mucho más complicado. Comienza configurando el servicio de telefonía utilizando "#Telephony-service", luego asignar el número máximo de directorios y de telefonos que se van a soportar. Finalmente, se asigna alguna informacion basica de direccionamiento ademas del numero de linea que utilizara cada uno de los dispositivos.
-
-Es importante recalcar que se debio configurar el servicio DHCP para asignar rutas variables a los dispotivos de la VLAN 40 (VOIP) dentro de los routers donde se realizo la configuracion explicada en el parrafo inmediatamente anterior, esto debido a distintos problemas en la asignacion del numero de linea. Esta dificultad se ve expresa en el numeral 4.
-
-
-
-#### 3.2.5 Configuración protocolos
-
-##### 3.2.5.1 Configuración Protocolo SNMP
+##### 3.2.4.1 Configuración Protocolo SNMP
 
 Para poder implementar y utilizar el protocolo SNMP (Simple Network Management Protocol) simplemente se realizara una corta configuracion dentro de cada uno de los dispositivos que se quieran monitorear y administrar. En este caso, se realizara la configuracion para los routers correspondientes a cada una de las intranets utilizando los comandos #snmp-server community public RO y #snmp-server community private RW. El primer comando esta construido por "snmp-server community" seguido por "public" que corresponde a la cadena de comunidad que luego sera necesaria para poder realizar la conexion de este dispositivo con el administrador, y finalmente "RO" que asigna esta cadena de comunidad como de "solo lectura". El siguiente comando tiene una estructura igual, donde los unicos parametros que cambian son la cadena de comunidad y el parametro "RW" el cual indica que esa cadena es de lectura y escritura.
 
-Ademas de esto, el documento guia indica que debe haber una restriccion en donde solamente los dispositivos de la VLAN "internal" de cada intranet deben ser capaces de hacer uso de estre protocolo. Para esto se hara uso de una lista de control de acceso que se configurara en cada intranet. El detalle de esta configuracion se puede encontrar en el numeral 3.2.5.4.
+Ademas de esto, el documento guia indica que debe haber una restriccion en donde solamente los dispositivos de la VLAN "internal" de cada intranet deben ser capaces de hacer uso de estre protocolo. Para esto se hara uso de una lista de control de acceso que se configurara en cada intranet. El detalle de esta configuracion se puede encontrar en el numeral 3.2.4.4.
 
 
-##### 3.2.5.1 Configuración Protocolo OSPF
+##### 3.2.4.2 Configuración Protocolo OSPF
 
 Configurar un protocolo que pudiera calcular la ruta más corta y eficiente fue importante para este laboratorio. Esto se debe a que existen varias formas de llegar al destino o dispositivo deseado en la topología dada. Por lo tanto, el grupo de trabajo utilizó el protocolo OSPF, que es "Open shortest path first", para optimizar y mejorar la eficiencia del laboratorio. Este protocolo fue elegido por su eficiencia, estabilidad (ya que se utiliza en redes de gran escala), rápido funcionamiento y/o convergencia y, lo que es más importante, su capacidad para adaptarse a cambios de topología. Ahora bien, cabe mencionar que en la topología dada, en la WAN(internet) se encontraba configurada, por un lado, OSPF y por otro EIGRP IPv4, mientras que fuera de esta Wan se debía configurar OSPF en IPv6.
 
@@ -183,7 +175,7 @@ Ipv6 router ospf 10
 Router-id 1.1.1.1
 
 
-##### 3.2.5.2 Configuración Protocolo EIGRP
+##### 3.2.4.3 Configuración Protocolo EIGRP
 
 Para este laboratorio, en el cual se buscaba conseguir la coexistencia entre direcciones IPv4 y IPv6, se debia de configurar diferentes protocolos. En la red Wan(internet) la única que manejaba direccionamiento Ipv4 en la topología se podía observar que una parte de esta red era manejada por el protocolo OSPF mientras que la otra era manejada por el protocolo EIGRP.
 
@@ -199,7 +191,7 @@ Router eigrp 1
 network 192.168.1.0 0.0.0.255
 
 
-##### 3.2.5.3 Configuración Protocolo Tunneling
+##### 3.2.4.4 Configuración Protocolo Tunneling
 
 En el contexto de este laboratorio, donde se buscaba la coexistencia entre direcciones Ipv4 y Ipv6, se hizo nesesario configura Tunneling. El cual permite la ecapsulacion de paquetes ipv6 en paquetes ipv4 para su traporte a traves d euna red ipv4 y luego descapsuarlos nuevamente a paquetes Ipv6. En la topologia trabajada las redes Intranet BOG y MAD al igual que la red lan se servidores trabajan con direcciones Ipv6, no obstante la red Wan(Internet) tiene direcciones Ipv4 por lo cual si se desea tener una conexión entre la Intranet Mad con las otras redes es necesario configurar este protocolo.
 
@@ -225,7 +217,7 @@ Se configuro una ruta estática en el túnel para garantizar la distribución ef
 
 Ipv6 route 2001:1200:D1:1::/64 2001:1200:D1:3::1
 
-##### 3.2.5.4 Redistribute 
+##### 3.2.4.5 Redistribute 
 
 Teniendo en cuenta que se trabajo con diferentes protocolos fue nesesario que esta informacion configurada en cada uno de ellos fuera distribuida entre todos los elementos de red. Con el fin, de permitir que todos los protocolos de erutamiento configurados trabajen de manera correcta y puedan coexistir al mismo tiempo, por medio del intercambio de informacion del enrutamiento. Es nesesario utilizarlo cuando se trabaja en coexistencia o en un entorno donde se trabajen con protocolos distintos como en este caso OSPF y EIGRP(IPv4).
 
@@ -240,7 +232,7 @@ redistribute eigrp 2 metric 100 subnets
 redistribute static.
 
 
-##### 3.2.5.4 Access List
+##### 3.2.4.6 Access List
 
 Teniendo en cuenta que nos solicitan filtrado de paquetes, se debera usar y configurar el Access List (ACL), de esta forma se podra dar acceso y denegacion a los servicios propuestos en el problema del laboratorio, para esto mismo se debera configurar el mismo en el router con las reglas estipuladas para darle su comportamiento deseado. Para esto mismo primero crearemos el ACL para IPv6 dandole un nombre (ipv6-acl) para despues poder asignarlo a cada una de las interfaces requeridas, en este caso Fa0/0.10 y Fa0/0.20, para seguidamente aclarar si se aplicaria a la entrada de paquetes o a la salida de paquetes.
 
@@ -264,7 +256,7 @@ permit ipv6 any any
 
 Entre otras reglas (Utilizadas principalmente en para gestionar el trafico hacia el servidor web), podemos resaltar la 3 y 4, las cuales nos ayudaran para poder negar el uso del protocolo SNMP a los dispositivos de la VLAN "User", solo permitiendo a los de la VLAN "Internal" el uso de esta funcion, ademas no permiten el uso de este protocolo a dispositivos externos a la intranet.
 
-#### 3.2.6 FireWall
+#### 3.2.4 FireWall
 
 Con el objetivo de implementar un sistema de seguridad dentro de la red empresarial de Cisco Packet Tracer se realizo una configuracion de un FireWall basico con distintas reglas para negar o permitir el trafico. 
 
