@@ -597,6 +597,76 @@ La respuesta llega al PC y se le da acceso al HTML.
 ![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/Llegada%20PC6%20request%20al%20DNS%20Server.png)
 > Imagen- flujo bidireccional pc6-pagina web
 
+### 4.4 Explique el flujo bidireccional de mensajes SNMP intercambiados entre los dispositivos gestionados desde las diferentes Intranets al utilizar capacidades “get” y “set” sobre una variable MIB de su elección. Justifique su análisis utilizando capturas con elsimulador y los filtros de paquetes de Cisco Packet Tracer.
+
+### 4.4.1 Flujo Bidireccional GET
+
+Para empezar a realizar un analisis de este flujo se comenzara por consultar la variable "SysDescr" del router de Bogota desde el PC2 de la intranet de Madrid generando el siguiente paquete:
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/primer.png)
+> Imagen- Generacion de paquete a partir de la consulta GET "SysDescr"
+
+Este paquete es enviado al switch directamente conectado a este PC y a partir de STP va pasando por varios de los Switches buscando llegar hasta su destino, su puerta de salida por defecto (Interfaz del router):
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/segun.png)
+> Imagen- Paquete de capa 2 avanzando por los Switches.
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/tercer.png)
+> Imagen- Paquete de capa 2 avanzando por los Switches.
+
+Seguidamente, el paquete llega hasta el router el cual lo acepta y manda una respuesta al dispositivo administrador (PC), todo esto realizandose en el puerto 161.
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/cuar.png)
+> Imagen- Respuesta del router a comando GET.
+
+Vuelve a viajar por los switches
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/quin.png)
+> Imagen- Paquete de capa 2 volviendo por los Switches.
+
+Hasta llegar al dispositivo adiminstrador el cual acepta y procesa este paquete obteniendo efectivamente la informacion consultada mediante el GET.
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/sex.png)
+> Imagen- Paquete luego de llegar al administrador (PC).
+
+Para obtener la siguiente informacion:
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/fin.png)
+> Imagen- Informacion Obtenida.
+
+### 4.4.1 Flujo Bidireccional SET
+
+Para verificar el flujo bidireccional de una operacion SET se realizara el mismo procedimiento desde el PC2. Se comienza por generar la operacion desde el MIB Browser cambiando el nombre del router:
+
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/primerS.png)
+> Imagen- Generacion de la Operacion SET.
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/segunS.png)
+> Imagen- Generacion de la Operacion SET (Paquete).
+
+Este paquete se encamina a los switches para llegar hasta el router. 
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/tercerS.png)
+> Imagen- Paquete de capa 2 avanzando por los Switches.
+
+Luego, es aceptado por el router y se puede observar como pasa las reglas y criterios de la ACL (Ser parte de la VLAN Internal) configurada en esa interfaz (Fa0/0.20), el router procesa el paquete y luego crea uno nuevo con una respuesta GET, el cual llevara el nuevo nombre del router.
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/cuarS.png)
+> Imagen- Paquete aceptado por el router cumpliendo con la ACL.
+
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/quinS.png)
+> Imagen- Paquete GET generado por el router devolviendo el nuevo valor del nombre.
+
+Este paquete es seguidamente enviado de vuelta hasta el dispositivo administrador (PC) el cual acepta y procesa el paquete obteniendo el nuevo nombre que ha configurado para el router.
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/sepS.png)
+> Imagen- Paquete al llegar al dispositivo administrador (PC).
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/sexS.png)
+> Imagen- Resultado operacion SET.
+
 ***
 ## 5. Retos y Recomendaciones del grupo de trabajo
 
