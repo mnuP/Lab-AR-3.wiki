@@ -490,7 +490,103 @@ Finalmente se realizara una comprobacion de acceso al router de Bogota desde la 
 ![Imagen ](https://github.com/mnuP/Lab-AR-3/blob/main/ext.png)
 > Imagen - Verificación SNMP GET externo desde Intranet Madrid y ACL Negando SNMP
 
+
+
 ## 3.2 Configuracion y Verificacion Mininet.
+
+## 3.2.1 Instalaciones
+
+Aca se podran ver los programas necesarios para poder ejecutar el proyecto.
+
+## 3.2.1.1 Vagrant
+
+Con el fin de poder hacer la práctica de SDN se deben llevar a cargo unas cuantas instalaciones, una de ellas es la instalación de vagrant, el cual se encargará de crear la máquina virtual correspondiente con los componentes necesarios para abordar el proyecto solicitado, para esto se deberá bajar el instalador de vagrant desde la página oficial de Vagrant, e instalarlo en la máquina en uso.
+
+## 3.2.1.2 Virtualbox
+
+Posteriormente, Vagrant necesita de una máquina virtual, la que ellos recomiendan en Virtual Box, por lo cual se deberá bajar el respectivo software e instalar Virtualbox en la máquina de uso.
+
+## 3.2.1.3 Mininet
+
+	Mininet, uno de los componentes que se deberá usar en este proyecto, se bajará al hacer vagrant up con el git clone del repositorio especificado por la práctica propuesta por el profesor, en caso de haber errores se puede instalar manualmente dentro de la máquina virtual en virtualbox con “sudo apt-get install mininet”
+
+
+## 3.2.2 Configuracion Mininet
+
+Una vez bajado el repositorio proporcionado por la guía, se deberá hacer “cd” a él mismo mediante la terminal, una vez encontrado en el directorio donde se bajó/clono el repositorio, se deberá hacer “vagrant up” que se encargará de hacer la instalación del repositorio mediante el archivo .sh dentro de virtualbox. Esto puede tomar unos minutos en instalar todas las dependencias y archivos necesarios para la práctica.
+
+Una vez creado todo esto, se podrá hacer el “vagrant ssh” a la máquina virtual creada, esto nos dejará poder ver por medio del terminal todo lo que tiene dicha máquina virtual y poder usarla desde la terminal de la PC y no desde la terminal proporcionada por virtualbox.
+
+
+## 3.2.3 Configuracion Visual Studio
+
+Para hacer la conexión con Visual Studio, la cual es opcional pero ayuda a mejorar la visibilidad y el codeo del proyecto dentro de la máquina virtual, se deberá correr el código de “vagrant ssh-config” cuando uno está en el repositorio del proyecto en la terminal, lo cual nos dará una configuración de ssh que podemos ingresar a visual studio para poder hacer la conexión ssh desde el mismo. Una vez hecha la conexión será mucho más fácil navegar y visualizar los archivos dentro de la máquina virtual, al mismo tiempo de poder crear, ver, modificar y eliminar archivos dentro de la máquina virtual.
+
+
+## 3.2.4 Configuracion Avanzada
+
+## 3.2.4.1 Creación Topología
+
+Para crear la topología se crea un archivo .py llamado topología.
+
+La topología deberá usar la librería mininet para unas funcionalidades, esta librería se creó cuando se inicializó la máquina virtual mediante el vagrant up.
+
+Para la creación de la topología propuesta, en la cual tenemos una oficina de 3 pisos cada uno con un host conectado, cada una con su respectivo switch, y su propia vlans, que estarán conectadas a un switch core que se encargará del tráfico, el cual está conectado a un switch que tendrá un servidor conectado al mismo, y al mismo tiempo ese switch core tendrá un host que viene por fuera, externo a la red de la empresa que nos proporciona el uso de firewalls para que este mismo no pueda tener acceso al server o a los host. Por esto mismo tendremos que crear un total de 5 switches, 5 hosts y el controlador que se encargará de toda la lógica del firewall para ver qué paquetes pasan y cuales no tienen acceso, al mismo tiempo que chequear las vlans y enrutamientos de los paquetes.
+
+la creación de los hosts respectivos se hace mediante el código:
+Para cada host se le asigna una MAC adress, una IP y el puerto de conexión que usará.
+
+la creación de los switches se hace usando el siguiente código:
+
+se deberá agregar los links entre las partes necesarias usando el código:
+Aca se especifica qué dispositivos están conectados con cuales, por ejemplo el host1 al switch1, el cual deberá estar conectado al switch core y así respectivamente con cada uno, sin crear conexiones extras innecesarias.
+
+Para esto se usó como base el part2.py que trae el git una vez clonado, y se crea un nuevo archivo .py con la nueva topología propuesta.
+
+
+## 3.2.4.2 Creación Controlador
+
+Para la creación del controlador se crea otro archivo .py, llamado controller.
+
+Esta misma deberá usar la librería POX, la cual se creó con la máquina virtual para su correcto funcionamiento dado que tiene muchas funciones esenciales y de suma importancia para poder hacer que el controlador funcione de la manera correcta.
+
+Este archivo tendrá la lógica de cómo debería funcionar el switch core que es el que se encarga de todo el firewall que se le implementara.
+
+El mismo hace los setups de cada componente proporcionando un dpid con el cual se identificará, y una vez tenido dicho ipid se le hará una función que a algunos les deje pasar todo el tráfico, otros deberán tener bloqueado todo tráfico, y otros deberán tener bloqueados ciertos accesos a ciertos lugares, ejemplo al servidor, esto se hará paso a paso.
+
+Primero el permit all traffic se hará usando el siguiente código:
+el cual nos muestra que:
+
+Para el bloqueo de ICMP hacia el servidor se hará mediante el código:
+el cual funciona de esta manera:
+
+Después usando un código similar podemos bloquear el acceso de X al servidor usando este código:
+la cual su única diferencia es que este tiene un source y destination que especificamos como:
+
+Para todo esto se usa la tabla de enrutamiento IPS que tiene en la primera parte la IP y en la segunda el puerto que se utiliza, de esta forma podemos ir llamándolos en cada una de las funciones como deseemos y especificar cuál usar para dejar o restringir accesos.
+
+
+## 3.2.4 Verificaciones
+
+## 3.2.4.1 Verificación vagrant up
+
+
+## 3.2.4.2 Verificación ssh
+
+
+## 3.2.4.3 Verificación Visual Studio conection
+
+
+## 3.2.4.4 Verificación topologia
+
+
+## 3.2.4.5 Verificación Controlador
+
+
+## 3.2.4.6 Verificación funcionamiento
+
+
+
 
 ***
 ## 4. RESULTADOS Y ANÁLISIS
