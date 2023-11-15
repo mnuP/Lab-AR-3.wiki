@@ -492,6 +492,7 @@ Finalmente se realizara una comprobacion de acceso al router de Bogota desde la 
 
 
 
+
 ## 3.2 Configuracion y Verificacion Mininet.
 
 ## 3.2.1 Instalaciones
@@ -506,6 +507,9 @@ Con el fin de poder hacer la práctica de SDN se deben llevar a cargo unas cuant
 
 Posteriormente, Vagrant necesita de una máquina virtual, la que ellos recomiendan en Virtual Box, por lo cual se deberá bajar el respectivo software e instalar Virtualbox en la máquina de uso.
 
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/Inicializacion%20VM.png?raw=true)
+> Imagen - Virtualbox isntalacion.
+
 ## 3.2.1.3 Mininet
 
 	Mininet, uno de los componentes que se deberá usar en este proyecto, se bajará al hacer vagrant up con el git clone del repositorio especificado por la práctica propuesta por el profesor, en caso de haber errores se puede instalar manualmente dentro de la máquina virtual en virtualbox con “sudo apt-get install mininet”
@@ -513,14 +517,30 @@ Posteriormente, Vagrant necesita de una máquina virtual, la que ellos recomiend
 
 ## 3.2.2 Configuracion Mininet
 
-Una vez bajado el repositorio proporcionado por la guía, se deberá hacer “cd” a él mismo mediante la terminal, una vez encontrado en el directorio donde se bajó/clono el repositorio, se deberá hacer “vagrant up” que se encargará de hacer la instalación del repositorio mediante el archivo .sh dentro de virtualbox. Esto puede tomar unos minutos en instalar todas las dependencias y archivos necesarios para la práctica.
+Una vez bajado el repositorio proporcionado por la guía, se deberá hacer “cd” a él mismo mediante la terminal, una vez encontrado en el directorio donde se bajó/clono el repositorio
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/Configuracion%20Mininet.png?raw=true)
+> Imagen - Mininet cd al repositorio.
+
+
+Se deberá hacer “vagrant up” que se encargará de hacer la instalación del repositorio mediante el archivo .sh dentro de virtualbox. Esto puede tomar unos minutos en instalar todas las dependencias y archivos necesarios para la práctica.
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/vagrant%20up.png?raw=true)
+> Imagen - vagrant up.
 
 Una vez creado todo esto, se podrá hacer el “vagrant ssh” a la máquina virtual creada, esto nos dejará poder ver por medio del terminal todo lo que tiene dicha máquina virtual y poder usarla desde la terminal de la PC y no desde la terminal proporcionada por virtualbox.
+
 
 
 ## 3.2.3 Configuracion Visual Studio
 
 Para hacer la conexión con Visual Studio, la cual es opcional pero ayuda a mejorar la visibilidad y el codeo del proyecto dentro de la máquina virtual, se deberá correr el código de “vagrant ssh-config” cuando uno está en el repositorio del proyecto en la terminal, lo cual nos dará una configuración de ssh que podemos ingresar a visual studio para poder hacer la conexión ssh desde el mismo. Una vez hecha la conexión será mucho más fácil navegar y visualizar los archivos dentro de la máquina virtual, al mismo tiempo de poder crear, ver, modificar y eliminar archivos dentro de la máquina virtual.
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/vagrant%20ssh-config.png?raw=true)
+> Imagen - vagrant ssh-config.
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/SSH%20VSCode.png?raw=true)
+> Imagen - SSH Visual Sudio.
 
 
 ## 3.2.4 Configuracion Avanzada
@@ -534,11 +554,24 @@ La topología deberá usar la librería mininet para unas funcionalidades, esta 
 Para la creación de la topología propuesta, en la cual tenemos una oficina de 3 pisos cada uno con un host conectado, cada una con su respectivo switch, y su propia vlans, que estarán conectadas a un switch core que se encargará del tráfico, el cual está conectado a un switch que tendrá un servidor conectado al mismo, y al mismo tiempo ese switch core tendrá un host que viene por fuera, externo a la red de la empresa que nos proporciona el uso de firewalls para que este mismo no pueda tener acceso al server o a los host. Por esto mismo tendremos que crear un total de 5 switches, 5 hosts y el controlador que se encargará de toda la lógica del firewall para ver qué paquetes pasan y cuales no tienen acceso, al mismo tiempo que chequear las vlans y enrutamientos de los paquetes.
 
 la creación de los hosts respectivos se hace mediante el código:
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/host%20creation.png?raw=true)
+> Imagen - Creacion Hosts.
+
 Para cada host se le asigna una MAC adress, una IP y el puerto de conexión que usará.
+
 
 la creación de los switches se hace usando el siguiente código:
 
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/switches%20Creation.png?raw=true)
+> Imagen - Creacion Switches.
+
 se deberá agregar los links entre las partes necesarias usando el código:
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/add%20Links.png?raw=true)
+> Imagen - Creacion Switches.
+
+
 Aca se especifica qué dispositivos están conectados con cuales, por ejemplo el host1 al switch1, el cual deberá estar conectado al switch core y así respectivamente con cada uno, sin crear conexiones extras innecesarias.
 
 Para esto se usó como base el part2.py que trae el git una vez clonado, y se crea un nuevo archivo .py con la nueva topología propuesta.
@@ -554,7 +587,20 @@ Este archivo tendrá la lógica de cómo debería funcionar el switch core que e
 
 El mismo hace los setups de cada componente proporcionando un dpid con el cual se identificará, y una vez tenido dicho ipid se le hará una función que a algunos les deje pasar todo el tráfico, otros deberán tener bloqueado todo tráfico, y otros deberán tener bloqueados ciertos accesos a ciertos lugares, ejemplo al servidor, esto se hará paso a paso.
 
-Primero el permit all traffic se hará usando el siguiente código:
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/inicializar%20switches%20controller.png?raw=true)
+> Imagen - Obtener IPIDs y configuracion.
+
+Se le crean las funciones de bloqueo y acceso:
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/controller%20accesos.png?raw=true)
+> Imagen - Funciones de acceso y bloqueo.
+
+
+Primero el permit all traffic se hará usando el siguiente código igual que las otras funciones de bloqueo:
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/firewall%20accesos.png?raw=true)
+> Imagen - Permit All Traffic.
+
 el cual nos muestra que:
 
 Para el bloqueo de ICMP hacia el servidor se hará mediante el código:
