@@ -503,7 +503,7 @@ Finalmente, se hacen uso de las Listas de Control de Acceso (ACL) para controlar
 
 Con el fin se comprobar el flujo bidireccional de datos cuando el Pc1 y PC6 acceden a la pagina web, es nesesario utilizar la herramienta de simulacion de cisco packet tracer. La cual nos permite ver graficamente y detalladamente el mocimiento bidireccional que se mueve a traves de la topologia para accedes al servidor DNS. Para dar comienzo a la simulacion se deve de activar e ingresar a a uno de los PC's, ingresar al apartado de WEB BROWSER y se haga el request para acceder al dominio creado (https://msj.net).
 
-### 4.1.3.1 Flujo bidireccional PC1-Pagina WEB
+#### 4.1.3.1 Flujo bidireccional PC1-Pagina WEB
 
 Una vez activada la herramienta de simulacion, se tiene que activar la simulacion y se podra observar graficamente como el request generado por el Pc1 se mueve a traves de la topologia hasta llegar al servidor DNS y se devuelve hasta el PC1 nuevamente. Esto nos permite observar y analisar el flujo de datos.
 
@@ -547,7 +547,7 @@ La respuesta llega al PC1 y se le da acceso al HTML.
 ![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/Coneccion%20Pc1%20web%20server.png)
 > Imagen- flujo bidireccional pc1-pagina web
 
-### 4.3.2 Flujo bidireccional PC6-Pagina WEB
+#### 4.1.3.2 Flujo bidireccional PC6-Pagina WEB
 
 Una vez activada la herramienta de simulacion, se tiene que activar la simulacion y se podra observar graficamente como el request generado por el Pc6 se mueve a traves de la topologia hasta llegar al servidor DNS y se devuelve hasta el PC6 nuevamente. Esto nos permite observar y analisar el flujo de datos.
 
@@ -595,7 +595,7 @@ La respuesta llega al PC y se le da acceso al HTML.
 
 ### 4.1.4 Explique el flujo bidireccional de mensajes SNMP intercambiados entre los dispositivos gestionados desde las diferentes Intranets al utilizar capacidades “get” y “set” sobre una variable MIB de su elección. Justifique su análisis utilizando capturas con elsimulador y los filtros de paquetes de Cisco Packet Tracer.
 
-### 4.1.4.1 Flujo Bidireccional GET
+#### 4.1.4.1 Flujo Bidireccional GET
 
 Para empezar a realizar un analisis de este flujo se comenzara por consultar la variable "SysDescr" del router de Bogota desde el PC2 de la intranet de Madrid generando el siguiente paquete:
 
@@ -630,7 +630,7 @@ Para obtener la siguiente informacion:
 ![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/fin.png)
 > Imagen- Informacion Obtenida.
 
-### 4.1.4.1 Flujo Bidireccional SET
+#### 4.1.4.1 Flujo Bidireccional SET
 
 Para verificar el flujo bidireccional de una operacion SET se realizara el mismo procedimiento desde el PC2. Se comienza por generar la operacion desde el MIB Browser cambiando el nombre del router:
 
