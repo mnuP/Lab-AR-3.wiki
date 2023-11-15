@@ -81,6 +81,41 @@ Dicha configuracion del DHCPv6 se mencionara mas adelante en su propio sector.
 
 ## 2.2 Montaje Mininet.
 
+*** 2.2.1 Dispositivos Utilizados
+
+Con el fin de plantear una red empresarial utilizando el paradigma de SDN, se llevó a cabo una exhaustiva revisión bibliográfica con el objetivo de comprender en profundidad el funcionamiento y propósito de dicho paradigma. Con base en estos conocimientos adquiridos, se procedió a diseñar una red empresarial.
+
+Durante la investigación, se identificó que SDN emplea un controlador SDN, un dispositivo de software que centraliza el plano de control y se encarga de dirigir el tráfico según las reglas e instrucciones establecidas en dicho controlador.
+
+Siguiendo esta premisa, se implementó una red empresarial utilizando un controlador en la herramienta Mininet. Los dispositivos utilizados se clasificaron en dos grandes categorías, como se ha hecho en laboratorios anteriores. Los dispositivos terminales incluyeron un servidor, tres hosts pertenecientes a sus respectivas subredes y un host externo a la red empresarial. Por otro lado, los dispositivos intermedios se conformaron por tres switches, siendo uno de ellos destinado al servidor llamado "dcs 31" y otro central llamado "cores21", encargado de conectar todos los elementos entre sí. El último dispositivo de red utilizado fue un controlador pox, el cual se encargaría, como se mencionó anteriormente, de controlar todo el tráfico en la red empresarial.
+
+Cabe recalcar que este controlador SDN es centralizado. Dado que este controlador posee una perspectiva global de toda la red y toma decisiones de enrutamiento de manera centralizada. En otras palabras, el controlador SDN asume la responsabilidad de determinar la ruta que debe seguir el tráfico entre los diversos dispositivos de la red.
+
+*** Topologia
+
+En la topología de red empresarial que hemos configurado, simulamos la infraestructura de una pequeña empresa. Esta compañía cuenta con un edificio de tres pisos, donde cada planta tiene su propio switch y subred. Además, en el sótano, se ha implementado otro switch y subred para los servidores del centro de datos, mientras que un switch central conecta todos estos elementos, creando así una red integral que abarca todos los niveles de la empresa. Además, hemos configurado un host llamado Hnotrust, conectado directamente a este switch central, que desempeñará un papel fundamental en las medidas de seguridad de la red. Hnotrust se utilizará para la implementación y configuración de políticas de seguridad, asegurando un control detallado sobre el acceso y la protección de los recursos de la red empresarial.
+
+La estructura de esta red se diseñó cuidadosamente para optimizar la eficiencia y la gestión de los recursos. Cada piso tiene su propia subdivisión de red para garantizar un rendimiento óptimo, y la presencia de un switch central permite una conectividad fluida entre todos los dispositivos, asegurando una comunicación eficiente y segura en toda la empresa.
+
+*** Controlador
+
+En este entorno de red empresarial, hemos incorporado un controlador SDN centralizado basado en POX. Este controlador se encuentra estratégicamente conectado a los switches distribuidos en cada planta, al switch del centro de datos ubicado en el sótano y al core switch. El controlador POX actúa como la entidad maestra que supervisa y coordina el enrutamiento del tráfico en toda la red.
+
+En el escenario simulado de la empresa, el controlador SDN desempeña un papel crucial. Es el encargado de gestionar de manera centralizada las decisiones de enrutamiento, asegurando una dirección eficiente del tráfico entre los switches de cada planta, el switch del centro de datos y el core switch. Además, el controlador SDN, a través de POX, se encarga de establecer y hacer cumplir las políticas de seguridad en toda la red, proporcionando un nivel adicional de protección. También tiene la capacidad de priorizar el tráfico según las necesidades específicas de la empresa, garantizando un rendimiento óptimo en situaciones diversas.
+
+Esta integración de un controlador SDN centralizado con POX añade una capa de inteligencia a la red, permitiendo una gestión dinámica y adaptable que se ajusta a las demandas cambiantes del entorno empresarial. La combinación de una topología física bien estructurada y un controlador SDN potencia la eficiencia operativa y la seguridad en la comunicación de datos en toda la empresa simulada.
+
+*** Subneteo y Direccionamiento
+
+En la arquitectura de la red empresarial detallada, el subneteo y direccionamiento se han planificado cuidadosamente para optimizar la gestión de direcciones IP. En primer lugar, en el primer piso, el host H10 se encuentra conectado al Switch1 (s1) y tiene asignada la dirección IP 10.0.1.10/24. Esta dirección forma parte de la subred dedicada al primer piso, asegurando una segmentación lógica eficiente para dispositivos en esa ubicación específica.
+
+En el segundo piso, el host H20 está conectado al Switch2 (s2) y posee la dirección IP 10.0.0.20/24. Esta dirección pertenece a la subred asignada a dicho piso, garantizando una distribución ordenada de direcciones IP en el espacio de red. Similarmente, en el tercer piso, el host H30, conectado al Switch3 (s3), tiene la dirección IP 10.0.3.30/24, que se encuentra dentro de la subred designada para el tercer piso.
+
+En el sótano, donde reside el centro de datos, el servidor Serv1 está conectado al Switch (dcs31) y tiene la dirección IP 10.0.4.10/24. Esta dirección forma parte de la subred destinada al centro de datos, asegurando una gestión eficiente de las direcciones IP para los servidores.
+
+Finalmente, el host Hnotrust está conectado directamente al core switch Cores21 y tiene asignada la dirección IP 172.16.10.100/24. Esta dirección IP pertenece a una subred separada, utilizando un rango diferente para aislar el tráfico y mantener la seguridad de la red.
+
+Esta estrategia de subneteo y direccionamiento permite una administración ordenada de las direcciones IP en la red empresarial, asegurando una segmentación lógica adecuada y facilitando la implementación de políticas de seguridad y priorización del tráfico. La asignación cuidadosa de subredes contribuye a una comunicación eficiente y segura en todos los niveles de la empresa simulada.
 
 ## 3. Configuración y Verificación.
 
