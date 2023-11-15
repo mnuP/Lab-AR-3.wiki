@@ -460,32 +460,9 @@ Finalmente se realizara una comprobacion de acceso al router de Bogota desde la 
 ***
 ## 4. RESULTADOS Y ANÁLISIS
 
-## 4.1 Parte 1
+## 4.1 Parte 1 (Packet Tracer)
 
-### 4.1.1 Esquema de  direccionamiento IPv6 e IPv4 propuesto por el equipo.
-
-El equipo optó por crear una tabla de direccionamiento con el fin de consolidar los detalles de dispositivos, VLAN y redes. Esta medida garantizaba disponer de un recurso accesible para consultar la información en caso de problemas durante la configuración y evaluación del proyecto.
-
-En nuestra configuración topológica, empleamos espacios de red con diferentes características: estáticos y variables. Los primeros se configuraron manualmente, mientras que los segundos se definieron mediante el protocolo DHCPv6. La tabla de direccionamiento se enfocó en los dispositivos configurados vía DHCPv6, para distinguir entre los que se configuraron de forma manual y aquellos que recibieron su configuración de manera "automática".
-
-La asignación dinámica o variable tiene sentido para los dispositivos terminales que estan en la red. En un entorno como el que estamos implementando, es improbable que la cantidad de hosts sea tan limitada como en nuestra topología. En una red intranet típica, podría haber miles de hosts, lo cual hace que la configuración manual resulte inviable en esos casos. Además, estos dispositivos tienden a cambiar, aumentar y desaparecer con el tiempo por lo cual configurar cada host manualmente sería ineficaz y poco eficiente. 
-
-Estas con las talas de Subneteo y Direccionamiento:
-
-![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/TABLA%20SUBNETEO.png?raw=true)
-> Imagen - Tabla de subneteo.
-
-![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/DIRECCIONAMIENTO.png?raw=true)
-> Imagen - Direccionamiento Intranet
-
-![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/DIRECCIONAMIENTO%202.png?raw=true)
-> Imagen - Direccionamiento
-
-![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Direccionamiento%20Internet.png?raw=true)
-> Imagen- Direccionamiento Internet
-
-
-### 4.1.2 Presente el  análisis  y  proceso de  configuración  de  los  servicios  de  red  requeridos para  el  correcto funcionamiento de la red empresarial.
+### 4.1.1 Presente el  análisis  y  proceso de  configuración  de  los  servicios  de  red  requeridos para  el  correcto funcionamiento de la red empresarial.
 
 En este laboratorio, se ha estructurado una topología de red que consta de dos categorías principales de dispositivos: terminales e intermedios. Estos dispositivos están distribuidos estratégicamente en varias redes.Dentro de la categoría de dispositivos terminales, encontramos una variedad de equipos que incluyen 8 PCs, 4 impresoras y 4 IP Phones. Estos dispositivos están ubicados en las redes "Intranet BOG" y "Intranet MAD". Además, en estas redes se encuentran 3 servidores que desempeñan un papel fundamental en el funcionamiento de la red. Por otro lado, en la categoría de dispositivos intermedios, contamos con 6 switches distribuidos de la siguiente manera: 3 en la red "Intranet BOG", 2 en la red "Intranet MAD" y 1 en la red "LAN Servidores". Además, se incorpora un multilayer switch en la red "Intranet MAD" y un router que actúa como punto de conexión entre "Intranet MAD" y la red WAN de Internet. También, se utilizan 4 routers específicos para la conexión a Internet.
 
@@ -493,17 +470,17 @@ La configuración de estos dispositivos implica asignar direcciones IP, máscara
 
 En los servidores web, se activan los servicios HTTP y se cargan archivos para su visualización. El Multilayer Switch se configura mediante la creación de VLAN, asignación de direcciones IP y configuración de puertos troncales. Se habilita el enrutamiento IP y se conecta con el router para posibilitar el enrutamiento de paquetes. En este escenario, se opta por el protocolo OSPF para lograr un enrutamiento eficiente, el cual se configura en routers, servidores y el Multilayer Switch.
 
-Un aspecto clave de este laboratorio es la implementación de IPv6 en todas las redes internas, específicamente a través del protocolo de enrutamiento OSPF. Esto permite que los dispositivos en "Intranet BOG" y "Intranet MAD" se comuniquen eficazmente utilizando direcciones IPv6. Sin embargo, en la red WAN de Internet, se continúa utilizando IPv4, y se emplean tanto el protocolo OSPF como EIGRP para facilitar el enrutamiento de los paquetes a través de la red global.Además de la configuración de direccionamiento IPv6, se lleva a cabo la configuración de rutas estáticas para IPv6, lo que proporciona una mayor flexibilidad en el enrutamiento de datos dentro de la red. Un componente esencial en esta configuración es la implementación de un túnel punto a punto manual, que permite la comunicación entre redes IPv6 e IPv4, logrando así la coexistencia de ambas versiones del protocolo en la red. Además, se utiliza el enfoque de "dual stack", que permite que los dispositivos sean compatibles con IPv4 e IPv6 simultáneamente, lo que garantiza una transición suave entre ambas tecnologías. La redistribución de rutas también desempeña un papel importante en este laboratorio, ya que facilita el intercambio de información de enrutamiento entre los diferentes protocolos utilizados, asegurando así una conectividad eficiente y coherente en toda la red.
+Cabe recalcar, que base del laboratorio se trabajo sobre una red IPv6 en todas las redes internas, específicamente a través del protocolo de enrutamiento OSPF. Esto permite que los dispositivos en "Intranet BOG" y "Intranet MAD" se comuniquen eficazmente utilizando direcciones IPv6. Sin embargo, en la red WAN de Internet, se continúa utilizando IPv4, y se emplean tanto el protocolo OSPF como EIGRP para facilitar el enrutamiento de los paquetes a través de la red global.Además de la configuración de direccionamiento IPv6, se lleva a cabo la configuración de rutas estáticas para IPv6, lo que proporciona una mayor flexibilidad en el enrutamiento de datos dentro de la red. Un componente esencial en esta configuración es la implementación de un túnel punto a punto manual, que permite la comunicación entre redes IPv6 e IPv4, logrando así la coexistencia de ambas versiones del protocolo en la red. 
 
-Finalmente, se hacen uso de las Listas de Control de Acceso (ACL) para controlar y permitir o denegar el acceso de los diferentes dispositivos al servidor web. Estos ACL se configuran en las interfaces de entrada de los routers de BOGOTÁ y MADRID, como parte de las medidas de seguridad implementadas en la red.
+Finalmente, se hacen uso de protocolos de administracion y servicios de seguridad, SNMP y Firewalls especificamente. Empezando por SNMP, es el protocolo que nos permitira utilizar dos caracteristicas principales para la obtencion de informacion y modificacion de esta "SET" y "GET" respectivamente. Por el lado del Firewall, es un sistema que implementa metodos para brindar seguridad dentro de la red, para conseguir esto se configuran listas de control de acceso con parametros (reglas) asignadas por el administrador para negar o permitir el trafico entre redes. Estos protocolos y servicios se configuran en los routers de BOGOTÁ y MADRID, como parte de las medidas de seguridad y administracion implementadas en la red. Y, especificamente para el Firewall, ya que este esta construido a partir de listas de acceso, estas mismas deben ser asignadas a las interfaces del router establecidas por el administrador para poder surtir efecto en el filtrado de paquetes y asi proporcionar una capa de seguridad para la red.
 
 
-### 4.1.3 Compare el flujo bidireccional de datos generado al acceder al Servido Web por el puerto 80 y 443 desde los PC1 y PC6 utilizando un navegador Web. Justifique su análisis utilizando capturas con el simulador y los filtros de paquetes de Cisco Packet Tracer.
+### 4.1.2 Compare el flujo bidireccional de datos generado al acceder al Servido Web por el puerto 80 y 443 desde los PC1 y PC6 utilizando un navegador Web. Justifique su análisis utilizando capturas con el simulador y los filtros de paquetes de Cisco Packet Tracer.
 
 
 Con el fin se comprobar el flujo bidireccional de datos cuando el Pc1 y PC6 acceden a la pagina web, es nesesario utilizar la herramienta de simulacion de cisco packet tracer. La cual nos permite ver graficamente y detalladamente el mocimiento bidireccional que se mueve a traves de la topologia para accedes al servidor DNS. Para dar comienzo a la simulacion se deve de activar e ingresar a a uno de los PC's, ingresar al apartado de WEB BROWSER y se haga el request para acceder al dominio creado (https://msj.net).
 
-#### 4.1.3.1 Flujo bidireccional PC1-Pagina WEB
+#### 4.1.2.1 Flujo bidireccional PC1-Pagina WEB
 
 Una vez activada la herramienta de simulacion, se tiene que activar la simulacion y se podra observar graficamente como el request generado por el Pc1 se mueve a traves de la topologia hasta llegar al servidor DNS y se devuelve hasta el PC1 nuevamente. Esto nos permite observar y analisar el flujo de datos.
 
@@ -547,7 +524,7 @@ La respuesta llega al PC1 y se le da acceso al HTML.
 ![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/Coneccion%20Pc1%20web%20server.png)
 > Imagen- flujo bidireccional pc1-pagina web
 
-#### 4.1.3.2 Flujo bidireccional PC6-Pagina WEB
+#### 4.1.2.2 Flujo bidireccional PC6-Pagina WEB
 
 Una vez activada la herramienta de simulacion, se tiene que activar la simulacion y se podra observar graficamente como el request generado por el Pc6 se mueve a traves de la topologia hasta llegar al servidor DNS y se devuelve hasta el PC6 nuevamente. Esto nos permite observar y analisar el flujo de datos.
 
@@ -593,9 +570,9 @@ La respuesta llega al PC y se le da acceso al HTML.
 ![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/Llegada%20PC6%20request%20al%20DNS%20Server.png)
 > Imagen- flujo bidireccional pc6-pagina web
 
-### 4.1.4 Explique el flujo bidireccional de mensajes SNMP intercambiados entre los dispositivos gestionados desde las diferentes Intranets al utilizar capacidades “get” y “set” sobre una variable MIB de su elección. Justifique su análisis utilizando capturas con elsimulador y los filtros de paquetes de Cisco Packet Tracer.
+### 4.1.3 Explique el flujo bidireccional de mensajes SNMP intercambiados entre los dispositivos gestionados desde las diferentes Intranets al utilizar capacidades “get” y “set” sobre una variable MIB de su elección. Justifique su análisis utilizando capturas con elsimulador y los filtros de paquetes de Cisco Packet Tracer.
 
-#### 4.1.4.1 Flujo Bidireccional GET
+#### 4.1.3.1 Flujo Bidireccional GET
 
 Para empezar a realizar un analisis de este flujo se comenzara por consultar la variable "SysDescr" del router de Bogota desde el PC2 de la intranet de Madrid generando el siguiente paquete:
 
@@ -630,7 +607,7 @@ Para obtener la siguiente informacion:
 ![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/fin.png)
 > Imagen- Informacion Obtenida.
 
-#### 4.1.4.1 Flujo Bidireccional SET
+#### 4.1.3.2 Flujo Bidireccional SET
 
 Para verificar el flujo bidireccional de una operacion SET se realizara el mismo procedimiento desde el PC2. Se comienza por generar la operacion desde el MIB Browser cambiando el nombre del router:
 
@@ -663,7 +640,7 @@ Este paquete es seguidamente enviado de vuelta hasta el dispositivo administrado
 ![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/sexS.png)
 > Imagen- Resultado operacion SET.
 
-## 4.2 Resultados y Analisis Mininet
+## 4.2 Parte 2 (Mininet)
 
 ***
 
