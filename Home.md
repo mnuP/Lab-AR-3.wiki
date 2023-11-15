@@ -10,7 +10,9 @@ En el tercer laboratorio del curso de Administración de Redes, se le asignó al
 ***
 ## 2. Montaje
 
-### 2.1 Dispositivos Utilizados 
+## 2.1 Montaje Packet Tracer
+
+### 2.1.1 Dispositivos Utilizados 
 
 Acabada la revision anterior mente mencionada y aclarado los objetivos el grupo de trabajo decidio trabajar a partir de ciertos roles asignados a cada uno de los intregrantes. Una vez hecha esta asignacion, se decidio hacer un desglosamiento de la topologia, con el objetivo de identificar todos los elementos de red a utilizar, su organizacion y proposito en la topologia. Logrando asi organizar dichos elementos en la herramienta cisco packet tracer, lo cual nos ayudo a identificar y calsificar los elemetos identificados en dos grandes categorias
 
@@ -26,12 +28,12 @@ En la siguiente imagen (Imagen 1) los dispositivos terminales (u hosts) se ident
 
 
 
-### 2.2 Topología
+### 2.1.2 Topología
 
 Para configurar la topología necesaria en el laboratorio, empleamos el material proporcionado por el profesor y aplicamos nuestros conocimientos previos de laboratorios anteriores. Esto simplificó la creación de la topología y aceleró nuestro progreso. Mientras construíamos la topología, identificamos elementos que incluían las redes mencionadas previamente y notamos similitudes con otro laboratorio.
 
 
-#### 2.2.1 Subneteo
+#### 2.1.2.1 Subneteo
 
 Como se mencionó anteriormente la topología de red que se debía construir contaba con 4 redes. Cada una de estas contaba con su propio espacio de red y/o IP’s, al igual que una serie de dispositivos. Teniendo esto en cuenta la información de direccionamiento jugaría un papel crucial para el correcto funcionamiento de la topología y el cumplimiento con los objetivos del laboratorio. Esta Información podía ser manejada o administrada de dos maneras, manual o automatica. La forma de decidir cuál utilizar depende exclusivamente de las funcionalidades o necesidades que tuviera el dispositivo configurado. En este caso, cuando se configuraron las interfaces de red de los nodos terminales se utilizó el protocolo DHCP; es decir de manera automática. Por el contrario de aquellos dispositivos no pertenecientes a estos grupo, los cuales fueron configurados de manera manual, con el objetivo de que cumpliran la funcion requerida en la topología. Estos fueron todos los routers y switches, como también los servidores.
 
@@ -49,7 +51,7 @@ Toda esta información, de los cuatro procesos realizados, se encuentra organiza
 > Imagen - Tabla de subneteo.
 
 
-#### 2.2.2 Direccionamiento
+#### 2.1.2.2 Direccionamiento
 
 Se decidió como grupo de trabajo crear una tabla de direccionamiento debido al subneteo realizado. El objetivo era tener toda la información sobre VLANs, redes y direccionamiento de dispositivos a mano. De esta manera, se tendría un lugar fácil y simple para consultar toda esta información en caso de problemas durante la configuración y revisión del proyecto.
 
@@ -77,21 +79,26 @@ Dicha configuracion del DHCPv6 se mencionara mas adelante en su propio sector.
  
 ***
 
+## 2.2 Montaje Mininet.
+
+
 ## 3. Configuración y Verificación.
 
-### 3.1 Configuración Básica
+## 3.1 Configuracion y Verificacion Packet Tracer.
+
+### 3.1.1 Configuración Básica
 
 Para comenzar con la configuración básica de los dispositivos de la topología, el primer paso es configurar la información de direccionamiento de los switches, routers, servidores, multilayer switch y hosts a partir de la tabla de direccionamiento obtenida al realizar el subneteo. Esta Configuración básica involucró asignar direcciones IP, máscaras de subred y puertos de enlace a los dispositivos. Como se indicó previamente, algunos dispositivos reciben esta información automáticamente a través del protocolo DHCP, mientras que otros requieren una configuración manual.
 
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/CONFIGURACION%20BASICA.png?raw=true)
 > Imagen - Configuracion Basica.
 
-#### 3.1.1 Configuración básica switches y routers
+#### 3.1.1.1 Configuración básica switches y routers
 
 Para llevar a cabo la configuración inicial de los switches, se accedió al apartado de "Command Line" y se introdujeron las instrucciones correspondientes para asignar un nombre, establecer la contraseña de modo privilegiado, configurar los accesos a la consola y vty, así como definir el mensaje del día. Las instrucciones específicas se encuentran detalladas en el material de estudio proporcionado por el profesor [2]. El procedimiento para los routers es idéntico al de los switches.
 
 
-#### 3.1.2 Configuración Hosts
+#### 3.1.1.2 Configuración Hosts
 
 Se implementó el protocolo DHCPv6 en los servidores de ambas intranets (BOG Y MAD), lo que facilita la configuración de hosts de manera casi instantánea. Por un lado, la configuración de los PC es sencilla, ya que solo se debe seleccionar la opción DHCP en "Config", lo que permite al servidor realizar su trabajo y asignarle la información de direccionamiento de manera automática e instantánea. En las impresoras, el procedimiento es muy similar al de los PC, pero en este caso se debe acceder al menú "Interface" y seleccionar la opción DHCPv6. para teléfonos...
 
@@ -99,7 +106,7 @@ Se implementó el protocolo DHCPv6 en los servidores de ambas intranets (BOG Y M
 > Imagen - Confirguracion Basica hosts.
 
 
-#### 3.1.3 Configuración Servidores
+#### 3.1.1.3 Configuración Servidores
 
 La tabla de subneteo se utilizó para asignar la información de direccionamiento a los dispositivos que se asignaron manualmente. Esto se logra ingresando al apartado "Config" y agregando manualmente la información teniendo en cuenta la tabla de subneteo.
 
@@ -112,7 +119,7 @@ La tabla de subneteo se utilizó para asignar la información de direccionamient
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Configuracion%20Basica%20DHCP.png?raw=true)
 > Imagen -  Asignacion IP mascara de subred y puerta de enlace.
 
-#### 3.1.4 Configuración básica multilayer Switch
+#### 3.1.1.4 Configuración básica multilayer Switch
 
 Para la configuración de este dispositivo, al ser uno nunca antes utilizado, se investigó la forma de utilizarlo y configurarlo. Este Switch es especial, ya que permite, o mejor dicho, se puede comportar como un router y un switch a la vez. Su configuración básica consiste en configurarlo igual que un switch normal. Es decir, configurando su información de direccionamiento, al igual, que en el command line agregar su nombre, contraseña, vty, entre otra información.
 
@@ -121,16 +128,16 @@ Para la configuración de este dispositivo, al ser uno nunca antes utilizado, se
 
 
 
-### 3.2 Configuración Avanzada y creación de Vlans
+### 3.1.2 Configuración Avanzada y creación de Vlans
 
-#### 3.2.1 Configuración Avanzada Servidores DHCP
+#### 3.1.2.1 Configuración Avanzada Servidores DHCP
 
 Después de completar las configuraciones básicas de los servidores DHCPv6, se debe activar los servicios DHCPv6 en la puerta de enlace correspondiente de cada Intranet. El proceso se lleva a cabo en la sección de servicios, donde se deben agregar los Vlans correspondientes de cada una de las redes. En "Intranet BOG" existen 5 Vlans (VLAN: Voip, Guest, internal, server y native) mientras que en "Intranet MAD" existen otras 5 Vlans (VLAN: Voip, Guest, internal, server y serverpool). Las VLANS Voip, Guest, internal y server utlizaran asignacion de direcciones, especificamente guest e internal utilizara asignacion de DNS server, esto se consigue activando la bandera "Other \config\flag". La razon de la configuracion previamente mencionada es que se decicio utilizar SLACC con DHCP, el fundamento utilizado para esta desicion radica en que los host (PCs) debian tener informacion DNS para poder acceder al servidor web, ademas de esto, para el desarrollo del laboratorio no se requeria llevar una trazabilidad del direccionamiento dinamico realizado por lo tanto no era necesaria una configuracion stateful. Por esas dos razones la configuracion utilizadad fue Stateless Slaac con DHCP para Guest e Internal y Stateless Slacc para las demas VLANS ya que no requerian del servicio DNS, todos los dispositivos con SLACC utilizaron EUI64 para autoconfigurar el ID utilizando la direcion MAC. La unica que no usa direccionamiento dinamico es native.
 
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/DHCP%20POOL.png?raw=true)
 > Imagen - Creacion y asignacion de Vlans Servidores
 
-#### 3.2.2 Configuración Avanzada Lan servidores
+#### 3.1.2.2 Configuración Avanzada Lan servidores
 
 Después de completar las configuraciones básicas de los dos servidores, es necesario habilitar los servicios HTTP en el servidor web. accediendo a su sección de servicios y activando y desactivando los servicios de HTTPS. Después de activar esta función, se pueden agregar los archivos necesarios para ver y usar la página web que se ha creado (HTML, CSS e imágenes utilizadas).
 
@@ -143,16 +150,16 @@ Después de completar esta configuración, se puede proceder a configurar el ser
 > Imagen - Configuracion Avanzada servidor DNS
 
 
-#### 3.2.4 Configuración protocolos
+#### 3.1.2.4 Configuración protocolos
 
-##### 3.2.4.1 Configuración Protocolo SNMP
+##### 3.1.2.4.1 Configuración Protocolo SNMP
 
 Para poder implementar y utilizar el protocolo SNMP (Simple Network Management Protocol) simplemente se realizara una corta configuracion dentro de cada uno de los dispositivos que se quieran monitorear y administrar. En este caso, se realizara la configuracion para los routers correspondientes a cada una de las intranets utilizando los comandos #snmp-server community public RO y #snmp-server community private RW. El primer comando esta construido por "snmp-server community" seguido por "public" que corresponde a la cadena de comunidad que luego sera necesaria para poder realizar la conexion de este dispositivo con el administrador, y finalmente "RO" que asigna esta cadena de comunidad como de "solo lectura". El siguiente comando tiene una estructura igual, donde los unicos parametros que cambian son la cadena de comunidad y el parametro "RW" el cual indica que esa cadena es de lectura y escritura.
 
 Ademas de esto, el documento guia indica que debe haber una restriccion en donde solamente los dispositivos de la VLAN "internal" de cada intranet deben ser capaces de hacer uso de estre protocolo. Para esto se hara uso de una lista de control de acceso que se configurara en cada intranet. El detalle de esta configuracion se puede encontrar en el numeral 3.2.4.4.
 
 
-##### 3.2.4.2 Configuración Protocolo OSPF
+##### 3.1.2.4.2 Configuración Protocolo OSPF
 
 Configurar un protocolo que pudiera calcular la ruta más corta y eficiente fue importante para este laboratorio. Esto se debe a que existen varias formas de llegar al destino o dispositivo deseado en la topología dada. Por lo tanto, el grupo de trabajo utilizó el protocolo OSPF, que es "Open shortest path first", para optimizar y mejorar la eficiencia del laboratorio. Este protocolo fue elegido por su eficiencia, estabilidad (ya que se utiliza en redes de gran escala), rápido funcionamiento y/o convergencia y, lo que es más importante, su capacidad para adaptarse a cambios de topología. Ahora bien, cabe mencionar que en la topología dada, en la WAN(internet) se encontraba configurada, por un lado, OSPF y por otro EIGRP IPv4, mientras que fuera de esta Wan se debía configurar OSPF en IPv6.
 
@@ -175,7 +182,7 @@ Ipv6 router ospf 10
 Router-id 1.1.1.1
 
 
-##### 3.2.4.3 Configuración Protocolo EIGRP
+##### 3.1.2.4.3 Configuración Protocolo EIGRP
 
 Para este laboratorio, en el cual se buscaba conseguir la coexistencia entre direcciones IPv4 y IPv6, se debia de configurar diferentes protocolos. En la red Wan(internet) la única que manejaba direccionamiento Ipv4 en la topología se podía observar que una parte de esta red era manejada por el protocolo OSPF mientras que la otra era manejada por el protocolo EIGRP.
 
@@ -191,7 +198,7 @@ Router eigrp 1
 network 192.168.1.0 0.0.0.255
 
 
-##### 3.2.4.4 Configuración Protocolo Tunneling
+##### 3.1.2.4.4 Configuración Protocolo Tunneling
 
 En el contexto de este laboratorio, donde se buscaba la coexistencia entre direcciones Ipv4 y Ipv6, se hizo nesesario configura Tunneling. El cual permite la ecapsulacion de paquetes ipv6 en paquetes ipv4 para su traporte a traves d euna red ipv4 y luego descapsuarlos nuevamente a paquetes Ipv6. En la topologia trabajada las redes Intranet BOG y MAD al igual que la red lan se servidores trabajan con direcciones Ipv6, no obstante la red Wan(Internet) tiene direcciones Ipv4 por lo cual si se desea tener una conexión entre la Intranet Mad con las otras redes es necesario configurar este protocolo.
 
@@ -217,7 +224,7 @@ Se configuro una ruta estática en el túnel para garantizar la distribución ef
 
 Ipv6 route 2001:1200:D1:1::/64 2001:1200:D1:3::1
 
-##### 3.2.4.5 Redistribute 
+##### 3.1.2.4.5 Redistribute 
 
 Teniendo en cuenta que se trabajo con diferentes protocolos fue nesesario que esta informacion configurada en cada uno de ellos fuera distribuida entre todos los elementos de red. Con el fin, de permitir que todos los protocolos de erutamiento configurados trabajen de manera correcta y puedan coexistir al mismo tiempo, por medio del intercambio de informacion del enrutamiento. Es nesesario utilizarlo cuando se trabaja en coexistencia o en un entorno donde se trabajen con protocolos distintos como en este caso OSPF y EIGRP(IPv4).
 
@@ -232,7 +239,7 @@ redistribute eigrp 2 metric 100 subnets
 redistribute static.
 
 
-##### 3.2.4.6 Access List
+##### 3.1.2.4.6 Access List
 
 Teniendo en cuenta que nos solicitan filtrado de paquetes, se debera usar y configurar el Access List (ACL), de esta forma se podra dar acceso y denegacion a los servicios propuestos en el problema del laboratorio, para esto mismo se debera configurar el mismo en el router con las reglas estipuladas para darle su comportamiento deseado. Para esto mismo primero crearemos el ACL para IPv6 dandole un nombre (ipv6-acl) para despues poder asignarlo a cada una de las interfaces requeridas, en este caso Fa0/0.10 y Fa0/0.20, para seguidamente aclarar si se aplicaria a la entrada de paquetes o a la salida de paquetes.
 
@@ -256,7 +263,7 @@ permit ipv6 any any
 
 Entre otras reglas (Utilizadas principalmente en para gestionar el trafico hacia el servidor web), podemos resaltar la 3 y 4, las cuales nos ayudaran para poder negar el uso del protocolo SNMP a los dispositivos de la VLAN "User", solo permitiendo a los de la VLAN "Internal" el uso de esta funcion, ademas no permiten el uso de este protocolo a dispositivos externos a la intranet.
 
-#### 3.2.4 FireWall
+#### 3.1.2.4 FireWall
 
 Con el objetivo de implementar un sistema de seguridad dentro de la red empresarial de Cisco Packet Tracer se realizo una configuracion de un FireWall basico con distintas reglas para negar o permitir el trafico. 
 
@@ -302,9 +309,9 @@ ipv6 access-list firewall
 
 Y finalmente se asignaron cada una de estas listas a las interfaces "externas", las que se comunicaban con el internet ó DMZ. Gracias a esto se logra efectuar una comunicacion y acceso a los servicios DNS y WEB para cada una de las intranets, y se inhabilitan acciones como PINGs que vengan desde una red distinta a intranet de madrid o bogota para prevencion de ataques ó uso de protocolos como SNMP desde una intranet EXTERNA lo cual, de poder hacerce, podria representar una amenaza. De esta forma solamente se permitiran la comunicacion entre Intranets (Bogota y Madrid) y el uso de servicios WEB y DNS, y se bloqueara, en caso de haber otras intranets, la comunicacion desde intranets externas distintas a madrid y bogota. Cabe recalcar que la configuracion del ACL en el numeral 3.2.5.4 tambien hace parte del sistema de Firewall, principalmente permitiendo o denegando el uso de los servicios de SNMP ya que no dejara que los dispositivos de cada intranet modifiquen o adquieran informacion de intranets distintas a las suyas.
 
-### 3.3 Verificación General
+### 3.1.3 Verificación General
 
-#### 3.3.1 Verificación routers y Switches
+#### 3.1.3.1 Verificación routers y Switches
 
 Para poder comprobar la correcta configuración de los routers y switches se utilizó la funcionalidad de Command line Interface. Donde utilizando el comando "show running-config" se puede observar la configuración del mismo y comparar con la tabla de subneteo su correcto funcionamiento.
 
@@ -316,7 +323,7 @@ Para poder comprobar la correcta configuración de los routers y switches se uti
 > Imagen - Verificacion Router
 
 
-#### 3.3.2 Verificación DHCP
+#### 3.1.3.2 Verificación DHCP
 
 Para comprobar el protocolo DHCPv6, se tuvo que revisar de manera detallada todos los dispositivos, los cuales obtuvieron su información de red por medio del mismo. Buscando que la información proporcionada por el mismo fuera correcta y coherente con lo que se buscaba en la topología de red. Buscando y comprobando sus IP's, que pertenecieran a las vlans correspondientes, la puerta de enlace fuera la indicada, al igual, que información crucial como la máscara de red y más información.
 
@@ -332,7 +339,7 @@ Como se puede ver en la segunda imagen, se pueden ver las configuraciones en los
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/DHCP%20POOL.png?raw=true)
 > Imagen - Verificación Vlans Servidor DHCP
 
-#### 3.3.3 Verificación asignación Vlans
+#### 3.1.3.3 Verificación asignación Vlans
 
 Al buscar comprobar la correcta asignación de las vlans es totalmente necesario utilizar el comando "show vlans brief" en los switches dado que al utilizarlo podemos ver todas las vlans utilizadas/ asignadas a cada uno de ellos y como fueron aprendidas. A su vez, se debe de comprobar con la tabla de direccionamiento los puertos que debía de ser utilizados por cada una de ellas. También, es prudente comprobar la información de direccionamiento ubicada en el servidor DHCPv6, dado que, es este el que brinda la información al resto de dispositivos. Por lo que si esta información está mal desde este instante, el resto de dispositivos tendrá información errónea.
 
@@ -343,7 +350,7 @@ Al buscar comprobar la correcta asignación de las vlans es totalmente necesario
 
 
 
-#### 3.3.4 Verificación Conectividad Vlans
+#### 3.1.3.4 Verificación Conectividad Vlans
 
 Si se quiere verificar la conectividad de las Vlans es necesario utilizar el comando "ping" dado que este nos permite de manera rápida y concisa revisar si existe la comunicación en las Vlans. En primer lugar, se revisa si dicha comunicación se puede lograr entre dispositivos de la misma Vlan.
 
@@ -355,7 +362,7 @@ Por otro lado, se utilizó el mismo proceso para comprobar la conexión entre do
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/PING%20DIF%20VLAN.png?raw=true)
 > Imagen - Verificación diferente Vlan
 
-#### 3.3.5 Verificación servidores WEB Y DNS
+#### 3.1.3.5 Verificación servidores WEB Y DNS
 
 Para comprobar el funcionamiento de los servidores pertenecientes a la red "Lan de Servidores" se debe de ingresar a la página web (mcs.net) desde alguno de los PC. Esto de debe de hacer en el apartado de desktop--> Web Browser. Si se puede visualizar la página se puede concluir si correcto funcionamiento.
 
@@ -363,7 +370,7 @@ Para comprobar el funcionamiento de los servidores pertenecientes a la red "Lan 
 > Imagen - Verificación servidores web y DNS
 
 
-#### 3.3.6 Verificación acceso a página WEB
+#### 3.1.3.6 Verificación acceso a página WEB
 
 Con el fin de verificar que todos los hosts pueden acceder a la página WEB se debe de acceder a web browser y buscar la página web mcs.net y verificar que se abra de manera correcta.
 
@@ -371,7 +378,7 @@ Con el fin de verificar que todos los hosts pueden acceder a la página WEB se d
 > Imagen - Verificación Pagina web desde PC
 
 
-#### 3.3.7 Verificación Multilayer Switch
+#### 3.1.3.7 Verificación Multilayer Switch
 
 Para verificar la correcta configuración del MultiSW se debe de revisar meticulosamente las vlans asignadas y los puertos troncales. Con esto se puede verificar que está realizando su trabajo de manera correcta y no dando información errónea.
 
@@ -379,9 +386,9 @@ Para verificar la correcta configuración del MultiSW se debe de revisar meticul
 > Imagen - Verificación Multilayer Switch Puertos troncales
 
 
-#### 3.3.8 Verificación Protocolos
+#### 3.1.3.8 Verificación Protocolos
 
-##### 3.3.8.1 Verificación OSPF, EIGRP, Redistribute
+##### 3.1.3.8.1 Verificación OSPF, EIGRP, Redistribute
 
 Para verificar que se configuró de manera correcta el protocolo se deberá utilizar el command line y por medio del comando "show running-config" y revisar la correcta asignación de las redes.
 
@@ -403,7 +410,7 @@ Para verificar que se configuró de manera correcta el protocolo se usa el coman
 > Imagen - Verificación OSPF Interno
 
 
-##### 3.3.8.2 Verificación Access List
+##### 3.1.3.8.2 Verificación Access List
 
 Para verificar que se configuró de manera correcta el protocolo se deberá conectar al Web Server desde 2 PCs diferentes, una Interna y una de tipo Guest para ver que en las que no tienen acceso, se mostrara Timeout y en las que sí tienen acceso se podrá visualizar la página web.
  
@@ -413,7 +420,7 @@ Para verificar que se configuró de manera correcta el protocolo se deberá cone
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/%20Verificacio%CC%81n%20Access%20List%20ESP%20PC%207-8.png?raw=true)
 > Imagen - Verificación ACCess List BOG PC 3-4
 
-##### 3.3.8.3 Verificación Tunneling
+##### 3.1.3.8.3 Verificación Tunneling
 
 Para verificar que se configuró de manera correcta el protocolo de tunneling se debera enviar paquetes mediante el PDU y verificar que dichos mensajes se siendo encapsulados a la hora de envio.
 
@@ -426,7 +433,7 @@ Para verificar que se configuró de manera correcta el protocolo de tunneling se
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Tunnel%20Otro%20lado.png?raw=true)
 > Imagen - Verificación Tunneling CLI Otro Lado
 
-##### 3.3.8.3 Verificación protocolo SNMP (Comandos GET y SET y Firewall) 
+##### 3.1.3.8.3 Verificación protocolo SNMP (Comandos GET y SET y Firewall) 
 
 Para realizar la verificacion del funcionamiento de SNMP se tomaran ejemplos desde los PCs 1 y 2 de Bogota y Madrid respectivamente. Empezando por bogota al momento de acceder al PC1 al apartado de "MIB Browser" se procedera a acceder al router de bogota introduciendo la informacion de direccion, puerto, comunidad de escritura y lectura y version. Seguidamente vamos a navegar por el arbol MIB hasta encontrarnos con el objeto de "SysDescr" el cual vamos a consultar utilizando la operacion GET. A partir de esto nos encontramos con un mensaje de error lo cual quiere decir que el ACL configurado para no dejar acceder al protocolo SNMP a los dispositivos de la VLAN Guest esta funcionando perfectamente ya que el PC1 hace parte de esta red.
 
@@ -448,11 +455,14 @@ Finalmente se realizara una comprobacion de acceso al router de Bogota desde la 
 ![Imagen ](https://github.com/mnuP/Lab-AR-3/blob/main/ext.png)
 > Imagen - Verificación SNMP GET externo desde Intranet Madrid y ACL Negando SNMP
 
+## 3.2 Configuracion y Verificacion Mininet.
 
 ***
 ## 4. RESULTADOS Y ANÁLISIS
 
-### 4.1 Esquema de  direccionamiento IPv6 e IPv4 propuesto por el equipo.
+## 4.1 Parte 1
+
+### 4.1.1 Esquema de  direccionamiento IPv6 e IPv4 propuesto por el equipo.
 
 El equipo optó por crear una tabla de direccionamiento con el fin de consolidar los detalles de dispositivos, VLAN y redes. Esta medida garantizaba disponer de un recurso accesible para consultar la información en caso de problemas durante la configuración y evaluación del proyecto.
 
@@ -475,9 +485,9 @@ Estas con las talas de Subneteo y Direccionamiento:
 > Imagen- Direccionamiento Internet
 
 
-### 4.2 Presente el  análisis  y  proceso de  configuración  de  los  servicios  de  red  requeridos para  el  correcto funcionamiento de la red empresarial.
+### 4.1.2 Presente el  análisis  y  proceso de  configuración  de  los  servicios  de  red  requeridos para  el  correcto funcionamiento de la red empresarial.
 
-#### 4.2.1 Red Empresarial Cisco Packet Tracer
+#### 4.1.2.1 Red Empresarial
 
 En este laboratorio, se ha estructurado una topología de red que consta de dos categorías principales de dispositivos: terminales e intermedios. Estos dispositivos están distribuidos estratégicamente en varias redes.Dentro de la categoría de dispositivos terminales, encontramos una variedad de equipos que incluyen 8 PCs, 4 impresoras y 4 IP Phones. Estos dispositivos están ubicados en las redes "Intranet BOG" y "Intranet MAD". Además, en estas redes se encuentran 3 servidores que desempeñan un papel fundamental en el funcionamiento de la red. Por otro lado, en la categoría de dispositivos intermedios, contamos con 6 switches distribuidos de la siguiente manera: 3 en la red "Intranet BOG", 2 en la red "Intranet MAD" y 1 en la red "LAN Servidores". Además, se incorpora un multilayer switch en la red "Intranet MAD" y un router que actúa como punto de conexión entre "Intranet MAD" y la red WAN de Internet. También, se utilizan 4 routers específicos para la conexión a Internet.
 
@@ -489,17 +499,13 @@ Un aspecto clave de este laboratorio es la implementación de IPv6 en todas las 
 
 Finalmente, se hacen uso de las Listas de Control de Acceso (ACL) para controlar y permitir o denegar el acceso de los diferentes dispositivos al servidor web. Estos ACL se configuran en las interfaces de entrada de los routers de BOGOTÁ y MADRID, como parte de las medidas de seguridad implementadas en la red.
 
-#### 4.2.2 Red Empresarial MiniNet
 
-
-
-
-### 4.3 Compare el flujo bidireccional de datos generado al acceder al Servido Web por el puerto 80 y 443 desde los PC1 y PC6 utilizando un navegador Web. Justifique su análisis utilizando capturas con el simulador y los filtros de paquetes de Cisco Packet Tracer.
+### 4.1.3 Compare el flujo bidireccional de datos generado al acceder al Servido Web por el puerto 80 y 443 desde los PC1 y PC6 utilizando un navegador Web. Justifique su análisis utilizando capturas con el simulador y los filtros de paquetes de Cisco Packet Tracer.
 
 
 Con el fin se comprobar el flujo bidireccional de datos cuando el Pc1 y PC6 acceden a la pagina web, es nesesario utilizar la herramienta de simulacion de cisco packet tracer. La cual nos permite ver graficamente y detalladamente el mocimiento bidireccional que se mueve a traves de la topologia para accedes al servidor DNS. Para dar comienzo a la simulacion se deve de activar e ingresar a a uno de los PC's, ingresar al apartado de WEB BROWSER y se haga el request para acceder al dominio creado (https://msj.net).
 
-### 4.3.1 Flujo bidireccional PC1-Pagina WEB
+### 4.1.3.1 Flujo bidireccional PC1-Pagina WEB
 
 Una vez activada la herramienta de simulacion, se tiene que activar la simulacion y se podra observar graficamente como el request generado por el Pc1 se mueve a traves de la topologia hasta llegar al servidor DNS y se devuelve hasta el PC1 nuevamente. Esto nos permite observar y analisar el flujo de datos.
 
@@ -589,9 +595,9 @@ La respuesta llega al PC y se le da acceso al HTML.
 ![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/Llegada%20PC6%20request%20al%20DNS%20Server.png)
 > Imagen- flujo bidireccional pc6-pagina web
 
-### 4.4 Explique el flujo bidireccional de mensajes SNMP intercambiados entre los dispositivos gestionados desde las diferentes Intranets al utilizar capacidades “get” y “set” sobre una variable MIB de su elección. Justifique su análisis utilizando capturas con elsimulador y los filtros de paquetes de Cisco Packet Tracer.
+### 4.1.4 Explique el flujo bidireccional de mensajes SNMP intercambiados entre los dispositivos gestionados desde las diferentes Intranets al utilizar capacidades “get” y “set” sobre una variable MIB de su elección. Justifique su análisis utilizando capturas con elsimulador y los filtros de paquetes de Cisco Packet Tracer.
 
-### 4.4.1 Flujo Bidireccional GET
+### 4.1.4.1 Flujo Bidireccional GET
 
 Para empezar a realizar un analisis de este flujo se comenzara por consultar la variable "SysDescr" del router de Bogota desde el PC2 de la intranet de Madrid generando el siguiente paquete:
 
@@ -626,7 +632,7 @@ Para obtener la siguiente informacion:
 ![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/fin.png)
 > Imagen- Informacion Obtenida.
 
-### 4.4.1 Flujo Bidireccional SET
+### 4.1.4.1 Flujo Bidireccional SET
 
 Para verificar el flujo bidireccional de una operacion SET se realizara el mismo procedimiento desde el PC2. Se comienza por generar la operacion desde el MIB Browser cambiando el nombre del router:
 
@@ -659,7 +665,11 @@ Este paquete es seguidamente enviado de vuelta hasta el dispositivo administrado
 ![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/sexS.png)
 > Imagen- Resultado operacion SET.
 
+## 4.2 Resultados y Analisis Mininet
+
 ***
+
+
 ## 5. Retos y Recomendaciones del grupo de trabajo
 
 ### 5.1 Dificultades Mininet
