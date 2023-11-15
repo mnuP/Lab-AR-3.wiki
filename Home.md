@@ -622,8 +622,6 @@ La navegacion interna se hará mediante el código:
 ![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/interno%20a%20externo.png?raw=true)
 > Imagen - Funcion Interna Externo.
 
-el cual funciona de esta manera:
-
 Después usando un código similar podemos bloquear el acceso de X al servidor usando este código:
 
 ![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/block.png?raw=true)
@@ -887,6 +885,13 @@ El controlador POX se ha diseñado para gestionar estas restricciones. Se han im
 ## 5. Retos y Recomendaciones del grupo de trabajo
 
 ### 5.1 Dificultades Mininet
+Una de las grandes dificultades para este proyecto fue, primero, la creacion de la maquina virtual usando vagrant dado que muchas veces daba timeout y no debaja conectarse al repositorio creado, con este mismo problema salia que debes en cuando las dependencias no se creaban por lo cual se debian crear manualmente dentro de la maquina virtual y los componentes podrian estar desactualizados por lo cual se debia actualizar todo por linea de comando en la terminal.
+
+Atado a las dependencias siepre habia problemas con los llamados a las dependencias y liibrerias usadas, por lo cual era necesario colocar ciertos archivs en lugares especificos para correrlos correctamente y sin problemas, lo cual muchas veces requeria de permisos que no teniamos en la consola, lo cual nos llevaba a usar sudo, y al ser una terminal por donde se hacia todo, se debia usar un editor de texto en terminal, en este caso vim, el cual no ayudaba a hacer cambios rapidos y grandes como hacerlo en visual estudio, esto por los permisos que no dejaban editarlos de otra forma.
+
+Mas problemas atados con la informacion era del uso del controllador, dado que se recomendaba usar pox, pero no funcioanaba muchas veces, por lo cual recurrimos a usar ryu, otro controllador similar, el cual nos trajo nuevos problemas, y magicamente pox a los siguientes dias decidio funcionar como debia sin haberle hecho ninguna modificacion alguna, muchas cosas no funcionaban al rato de instalarlo y reiniciar, pero magicamente despues de unos dias sin hacerle nada por darnos por vencido, deciden funcionar como deberian lo cual no ayudaba con la confuncion y tiempo perdido para que las cosas funcionen como debian en un tiempo adecuado.
+
+Posteriormente, por falta de documentacion, las replicas en computadores de los otros integrantes daban problemas distintos, teniendo en cuenta que todos tenian exactamente el mismo codigo, misma instalacion de dependencias y las mismas maquinas virtuales. Para resolver dichos problemas se tuvo que buscar en forums si alguna persona tuvo problemas similares.
 
 
 ### 5.2 Dificultades Packet Tracer
@@ -901,6 +906,8 @@ EL archivo log del Bug presentado se encuentra anexo dentro del repositorio y su
 ### 5.3 Recomendaciones
 
 Finalmente, aunque de igual manera sumamente significativo, el equipo presenta diversas sugerencias para aquellas personas que deseen utilizar el presente informe en calidad de fuente de inspiración o manual en futuros proyectos. En un enfoque general, se recomienda abordar tareas similares con una meticulosa atención al detalle al momento de llevar a cabo adiciones o modificaciones en la configuración del marco de trabajo. Es crucial mantener una secuencia lógica, establecer conexiones coherentes entre los dispositivos y mantener un registro preciso de los datos gestionados, tales como direcciones IP, tablas de enrutamiento y Vlans. Estos procedimientos revisten una gran importancia, no solamente en términos de ahorro de tiempo valioso, sino también para facultar al equipo en la identificación de cada componente tanto en la estructura como en el proyecto, en caso de que surjan fallos o dificultades inesperadas. La eficiente organización de estos aspectos ha propiciado la rápida corrección o solución de cualquier problema o error en la configuración que pudiese emerger en el seno de la estructura.
+
+Hubo bastantes retos en el uso de Mininet, pero fue una magnifica experiencia para utilizar una nueva tecnologia que se usa en el dia a dia para la creacion de redes y el testeo de las mismas, por medio de tiempo (mucho tiempo) se pudo ir solucionando problema y pues mayormente se solucionaban solos muchos sin tener alguna idea de como paso, seria bueno tener mas tutoriales sobre esta tecnologia paso a paso como seria el caso de packet tracer, dado que no hay mucha informacion concreta y facil de entender de esta tecnologia, se recomienda usar gits y tutoriales que son muy chicos para darse una idea principal de como correr Mininet y la instalacion de la misma.
 
 ***
 ## 6. Conclusiones
