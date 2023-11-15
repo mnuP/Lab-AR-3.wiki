@@ -97,6 +97,10 @@ En la topología de red empresarial que hemos configurado, simulamos la infraest
 
 La estructura de esta red se diseñó cuidadosamente para optimizar la eficiencia y la gestión de los recursos. Cada piso tiene su propia subdivisión de red para garantizar un rendimiento óptimo, y la presencia de un switch central permite una conectividad fluida entre todos los dispositivos, asegurando una comunicación eficiente y segura en toda la empresa.
 
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/topologia.jpg?raw=true)
+> Imagen- Topologia Mininet
+
+
 ### 2.2.3 Controlador
 
 En este entorno de red empresarial, hemos incorporado un controlador SDN centralizado basado en POX. Este controlador se encuentra estratégicamente conectado a los switches distribuidos en cada planta, al switch del centro de datos ubicado en el sótano y al core switch. El controlador POX actúa como la entidad maestra que supervisa y coordina el enrutamiento del tráfico en toda la red.
@@ -596,18 +600,37 @@ Se le crean las funciones de bloqueo y acceso:
 > Imagen - Funciones de acceso y bloqueo.
 
 
-Primero el permit all traffic se hará usando el siguiente código igual que las otras funciones de bloqueo:
+Aca se ven en mas detalle estas funciones:
 
 ![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/firewall%20accesos.png?raw=true)
-> Imagen - Permit All Traffic.
+> Imagen - Funciones de acceso y bloqueo 2.
 
-el cual nos muestra que:
+
+Primero el permit all traffic se hará usando el siguiente código:
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/allow.png?raw=true)
+> Imagen - Funcion Allow.
+
 
 Para el bloqueo de ICMP hacia el servidor se hará mediante el código:
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/block.png?raw=true)
+> Imagen - Funcion bloqueo.
+
+La navegacion interna se hará mediante el código:
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/interno%20a%20externo.png?raw=true)
+> Imagen - Funcion Interna Externo.
+
 el cual funciona de esta manera:
 
 Después usando un código similar podemos bloquear el acceso de X al servidor usando este código:
-la cual su única diferencia es que este tiene un source y destination que especificamos como:
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/block.png?raw=true)
+> Imagen - Funcion bloqueo.
+
+
+la cual su única diferencia es que este tiene un source y destination que especificamos como donde se bloquea
 
 Para todo esto se usa la tabla de enrutamiento IPS que tiene en la primera parte la IP y en la segunda el puerto que se utiliza, de esta forma podemos ir llamándolos en cada una de las funciones como deseemos y especificar cuál usar para dejar o restringir accesos.
 
@@ -616,21 +639,37 @@ Para todo esto se usa la tabla de enrutamiento IPS que tiene en la primera parte
 
 ## 3.2.4.1 Verificación vagrant up
 
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/vagrant%20up.png?raw=true)
+> Imagen - Verificación vagrant up.
+
 
 ## 3.2.4.2 Verificación ssh
 
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/Vagrant%20SSH.png?raw=true)
+> Imagen - Verificación SSH.
 
 ## 3.2.4.3 Verificación Visual Studio conection
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/SSH%20VSCode.png?raw=true)
+> Imagen - Verificación SSH Visual Studio.
 
 
 ## 3.2.4.4 Verificación topologia
 
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/topologia%20connect.png?raw=true)
+> Imagen - Verificación Topologia coneccion.
+
 
 ## 3.2.4.5 Verificación Controlador
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/controller%20connect.png?raw=true)
+> Imagen - Verificación Topologia coneccion.
 
 
 ## 3.2.4.6 Verificación funcionamiento
 
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/pingall.png?raw=true)
+> Imagen - Verificación Funcionamiento.
 
 
 
@@ -823,9 +862,24 @@ Este paquete es seguidamente enviado de vuelta hasta el dispositivo administrado
 
 En la red empresarial emulada en Mininet, hemos configurado un entorno donde los nodos autorizados dentro de la empresa pueden comunicarse entre sí y con el servidor del centro de datos. Utilizando el comando "pingall", hemos verificado la conectividad entre todos los nodos, asegurándonos de que puedan enviar y recibir paquetes ICMP sin restricciones. Esto se evidencia en la captura de pantalla del comando "pingall", donde todos los nodos, excepto hnotrust1, muestran una comunicación exitosa.
 
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/pingall.png?raw=true)
+> Imagen - Pingall.
+
+
 Además, hemos utilizado el comando "iperf" para realizar pruebas de rendimiento en la red. En particular, ejecutamos "iperf" entre hnotrust1 y h10, así como entre h10 y serv1. Aunque no se muestra en los comandos, hemos configurado la red de manera que hnotrust1 no pueda transferir tráfico ICMP a h10, h20, h30 o serv1. Esta restricción se refleja en la captura de pantalla del comando "iperf", donde se evidencia que hnotrust1 puede transferir datos a otros hosts, pero no a serv1.
 
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/iperf.png?raw=true)
+> Imagen - iperf h10 a serv1.
+
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/ping.png?raw=true)
+> Imagen - ping hnotrust1 a h10.
+
 El controlador POX se ha diseñado para gestionar estas restricciones. Se han implementado reglas específicas en los switches para bloquear el tráfico no autorizado desde hnotrust1 hacia serv1 y para limitar el tráfico ICMP desde hnotrust1 hacia los hosts regulares. La captura de pantalla del comando "dpctl dump-flows" muestra todas las reglas que se han insertado en los switches para lograr estos objetivos. Estas reglas han sido cuidadosamente configuradas para permitir la comunicación esencial mientras se aplican restricciones específicas para proteger la red de accesos no autorizados y para evitar la revelación de direcciones IP internas al Internet no confiable.
+
+![Imagen](https://github.com/mnuP/Lab-AR-3/blob/main/dump%20flows.png?raw=true)
+> Imagen - Dump Flow.
+
 
 ***
 
