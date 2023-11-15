@@ -677,6 +677,14 @@ Este paquete es seguidamente enviado de vuelta hasta el dispositivo administrado
 
 ## 4.2 Parte 2 (Mininet)
 
+### 4.2.1 Explique el funcionamiento de  la red empresarial emulada en Mininet utilizando comandos tales como iperf y pingall
+
+En la red empresarial emulada en Mininet, hemos configurado un entorno donde los nodos autorizados dentro de la empresa pueden comunicarse entre sí y con el servidor del centro de datos. Utilizando el comando "pingall", hemos verificado la conectividad entre todos los nodos, asegurándonos de que puedan enviar y recibir paquetes ICMP sin restricciones. Esto se evidencia en la captura de pantalla del comando "pingall", donde todos los nodos, excepto hnotrust1, muestran una comunicación exitosa.
+
+Además, hemos utilizado el comando "iperf" para realizar pruebas de rendimiento en la red. En particular, ejecutamos "iperf" entre hnotrust1 y h10, así como entre h10 y serv1. Aunque no se muestra en los comandos, hemos configurado la red de manera que hnotrust1 no pueda transferir tráfico ICMP a h10, h20, h30 o serv1. Esta restricción se refleja en la captura de pantalla del comando "iperf", donde se evidencia que hnotrust1 puede transferir datos a otros hosts, pero no a serv1.
+
+El controlador POX se ha diseñado para gestionar estas restricciones. Se han implementado reglas específicas en los switches para bloquear el tráfico no autorizado desde hnotrust1 hacia serv1 y para limitar el tráfico ICMP desde hnotrust1 hacia los hosts regulares. La captura de pantalla del comando "dpctl dump-flows" muestra todas las reglas que se han insertado en los switches para lograr estos objetivos. Estas reglas han sido cuidadosamente configuradas para permitir la comunicación esencial mientras se aplican restricciones específicas para proteger la red de accesos no autorizados y para evitar la revelación de direcciones IP internas al Internet no confiable.
+
 ***
 
 
