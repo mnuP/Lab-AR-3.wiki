@@ -881,10 +881,24 @@ El controlador POX se ha diseñado para gestionar estas restricciones. Se han im
 
 ***
 
+## 5 Revisión bibliográfica sobre el paradigma de Redes definidas por Software 
 
-## 5. Retos y Recomendaciones del grupo de trabajo
+Las Redes Definidas por Software (SDN) representan un enfoque revolucionario en la gestión de redes al separar el plano de control del plano de datos [8]. En el paradigma tradicional, estos dos planos están integrados en dispositivos de red, lo que dificulta su gestión individual. La importancia de SDN radica en su capacidad para ofrecer flexibilidad, agilidad y eficiencia en la gestión de la red.
 
-### 5.1 Dificultades Mininet
+En términos de funcionamiento, SDN emplea un controlador SDN, un dispositivo de software que centraliza el plano de control. Este controlador se comunica con dispositivos de red llamados dispositivos de ruta de datos SDN, los cuales carecen de capacidad de control y solo reenvían el tráfico según las instrucciones del controlador. Las aplicaciones SDN, programas que utilizan la interfaz de programación de aplicaciones (API) del controlador, permiten implementar servicios, responder a eventos y optimizar el rendimiento de la red.
+
+Existe un contraste significativo entre las redes SDN de arquitectura abierta, que fomentan la interoperabilidad y competencia mediante estándares abiertos, y las de arquitectura cerrada, que optan por estándares propietarios, permitiendo un control más específico para mejorar el rendimiento y la fiabilidad de la red. Esta diferenciación es esencial para comprender las dinámicas y elecciones estratégicas en la implementación de SDN.
+Las ventajas de SDN son notables. Proporciona flexibilidad y agilidad al facilitar la gestión centralizada de la red mediante software. Aumenta la seguridad al permitir una aplicación más eficaz de políticas de seguridad. Además, mejora la eficiencia al automatizar tareas de gestión, liberando tiempo para otras responsabilidades. SDN también posibilita la utilización de hardware y software de diferentes proveedores.[8]
+
+No obstante, SDN presenta limitaciones. Su implementación y gestión son más complejas en comparación con las redes tradicionales. Además, su dependencia de estándares abiertos puede generar desafíos, y las redes SDN de arquitectura abierta pueden experimentar menor rendimiento y fiabilidad. Lo cual es crucial tener en cuenta a la hora de utilizar este paradigma.
+
+En conclusión, SDN es una tecnología emergente con el potencial de transformar la gestión de redes. A pesar de algunas limitaciones, sus ventajas en flexibilidad, agilidad y eficiencia son destacables [8]. Con el tiempo, es probable que SDN continúe desarrollándose y madurando, superando sus limitaciones y estableciéndose como el paradigma dominante en la gestión de redes.
+
+
+
+## 6. Retos y Recomendaciones del grupo de trabajo
+
+### 6.1 Dificultades Mininet
 Una de las grandes dificultades para este proyecto fue, primero, la creacion de la maquina virtual usando vagrant dado que muchas veces daba timeout y no debaja conectarse al repositorio creado, con este mismo problema salia que debes en cuando las dependencias no se creaban por lo cual se debian crear manualmente dentro de la maquina virtual y los componentes podrian estar desactualizados por lo cual se debia actualizar todo por linea de comando en la terminal.
 
 Atado a las dependencias siepre habia problemas con los llamados a las dependencias y liibrerias usadas, por lo cual era necesario colocar ciertos archivs en lugares especificos para correrlos correctamente y sin problemas, lo cual muchas veces requeria de permisos que no teniamos en la consola, lo cual nos llevaba a usar sudo, y al ser una terminal por donde se hacia todo, se debia usar un editor de texto en terminal, en este caso vim, el cual no ayudaba a hacer cambios rapidos y grandes como hacerlo en visual estudio, esto por los permisos que no dejaban editarlos de otra forma.
@@ -894,7 +908,7 @@ Mas problemas atados con la informacion era del uso del controllador, dado que s
 Posteriormente, por falta de documentacion, las replicas en computadores de los otros integrantes daban problemas distintos, teniendo en cuenta que todos tenian exactamente el mismo codigo, misma instalacion de dependencias y las mismas maquinas virtuales. Para resolver dichos problemas se tuvo que buscar en forums si alguna persona tuvo problemas similares.
 
 
-### 5.2 Dificultades Packet Tracer
+### 6.2 Dificultades Packet Tracer
 
 Una de las dificultades presentadas, consiste en la continuidad del Bug presentado en el LAB#2, donde aparecia un mensaje de error critico que cerraba el archivo de packet tracer. Este error, se volvio a presentar en el desarrollo del tercer laboratorio y tuvo afectaciones en el mismo borrando y alterando distintas configuraciones principalmente de routers. 
 
@@ -903,14 +917,14 @@ Una de las dificultades presentadas, consiste en la continuidad del Bug presenta
 
 EL archivo log del Bug presentado se encuentra anexo dentro del repositorio y su direccion se puede encontrar en las referencias[7].
 
-### 5.3 Recomendaciones
+### 6.3 Recomendaciones
 
 Finalmente, aunque de igual manera sumamente significativo, el equipo presenta diversas sugerencias para aquellas personas que deseen utilizar el presente informe en calidad de fuente de inspiración o manual en futuros proyectos. En un enfoque general, se recomienda abordar tareas similares con una meticulosa atención al detalle al momento de llevar a cabo adiciones o modificaciones en la configuración del marco de trabajo. Es crucial mantener una secuencia lógica, establecer conexiones coherentes entre los dispositivos y mantener un registro preciso de los datos gestionados, tales como direcciones IP, tablas de enrutamiento y Vlans. Estos procedimientos revisten una gran importancia, no solamente en términos de ahorro de tiempo valioso, sino también para facultar al equipo en la identificación de cada componente tanto en la estructura como en el proyecto, en caso de que surjan fallos o dificultades inesperadas. La eficiente organización de estos aspectos ha propiciado la rápida corrección o solución de cualquier problema o error en la configuración que pudiese emerger en el seno de la estructura.
 
 Hubo bastantes retos en el uso de Mininet, pero fue una magnifica experiencia para utilizar una nueva tecnologia que se usa en el dia a dia para la creacion de redes y el testeo de las mismas, por medio de tiempo (mucho tiempo) se pudo ir solucionando problema y pues mayormente se solucionaban solos muchos sin tener alguna idea de como paso, seria bueno tener mas tutoriales sobre esta tecnologia paso a paso como seria el caso de packet tracer, dado que no hay mucha informacion concreta y facil de entender de esta tecnologia, se recomienda usar gits y tutoriales que son muy chicos para darse una idea principal de como correr Mininet y la instalacion de la misma.
 
 ***
-## 6. Conclusiones
+## 7. Conclusiones
 
 La ejecución del proyecto final ha resultado en un éxito, lo que refleja un crecimiento sustancial en nuestra experiencia. Abordamos con éxito las complejas demandas de la topología de red, al igual, que la coexistencia de redes ipv4 y ipv6. Nuestra topología de red facilitó la comunicación efectiva entre los dispositivos, tanto dentro como fuera de sus respectivas redes, lo cual fue una gran victoria para nosotros.
 
@@ -925,7 +939,7 @@ A pesar de los desafíos y obstáculos que encontramos durante el proyecto, nues
 ***
 
 ***
-## 7. Referencias
+## 8. Referencias
 
 [1] J. M. Aranda, "LA2 - Redes y Servicios IPv4_v2.0", 2023, Documento Laboratorio No. 1, Chía, Colombia.
 
@@ -941,3 +955,7 @@ A pesar de los desafíos y obstáculos que encontramos durante el proyecto, nues
 
 [7]
 Log Bug Cisco Packet Tracer - https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/crash.dmp.log.
+
+[8]
+Bilal Babayigit, B. Ulu, and M. Abubaker, “Survey Studies of Software-Defined Networking: A Systematic Review and Meta-analysis,” Engineering Journal, vol. 27, no. 10, pp. 33–66, 2023, doi: https://doi.org/10.4186/ej.2023.27.10.33.
+
